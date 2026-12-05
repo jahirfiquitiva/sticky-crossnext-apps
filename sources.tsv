@@ -1,0 +1,3 @@
+# One line per original repository: folder in sources/, repository, pinned commit, license.
+# Raise a commit here to update an app to its creator's latest version.
+sticky-toybox	https://github.com/z4b333/sticky-toybox.git	d265f27ee7d10c029e96d1b16bfdee44fc44c51f	MIT

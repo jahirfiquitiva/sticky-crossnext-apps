@@ -1,0 +1,86 @@
+#pragma once
+
+/*
+ * Sticky CrossNext app API.
+ *
+ * An app is an ELF file in /apps on the SD card. It exports `sticky_app()`, which returns
+ * its StickyApp. The firmware hands the app a StickyHost and calls it back: `build` draws the
+ * screen through CrossNext's own header, buttons and text, and `action` reports a tap on
+ * something `build` drew.
+ *
+ * The firmware refuses an app built for another STICKY_APP_API_VERSION. Anything added
+ * later goes at the end of a struct, with the version raised, so older apps keep loading.
+ */
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define STICKY_APP_API_VERSION 1
+
+typedef struct StickyRect {
+  int16_t x, y, w, h;
+} StickyRect;
+
+enum StickyFont { STICKY_FONT_SMALL = 0, STICKY_FONT_BODY = 1, STICKY_FONT_TITLE = 2 };
+enum StickyAlign { STICKY_ALIGN_LEFT = 0, STICKY_ALIGN_CENTER = 1, STICKY_ALIGN_RIGHT = 2 };
+
+typedef struct StickyHost {
+  uint32_t api_version;
+
+  // The area below the header, already inset from the screen's edges.
+  StickyRect (*content)(void);
+
+  // Drawing. Only valid inside StickyApp.build.
+  void (*header)(const char* title);
+  void (*text)(StickyRect rect, const char* text, int font, int align);
+  // A tap on a button or a hit area calls StickyApp.action with its action and value.
+  // Actions start at 1.
+  void (*button)(StickyRect rect, const char* label, int action, int value, bool filled);
+  void (*hit)(StickyRect rect, int action, int value);
+  void (*fill)(StickyRect rect, bool black);
+  void (*frame)(StickyRect rect);
+  void (*line)(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t width);
+  void (*disc)(int16_t cx, int16_t cy, int16_t radius, bool black);
+
+  // Asks for StickyApp.build to run again.
+  void (*refresh)(void);
+  uint32_t (*millis)(void);
+  // Leaves the app, back to the list of downloaded apps.
+  void (*close)(void);
+
+  // Files in the app's own folder, /apps/<id>/. Names cannot contain '/'.
+  bool (*load)(const char* name, void* buffer, uint32_t capacity, uint32_t* length);
+  bool (*save)(const char* name, const void* buffer, uint32_t length);
+
+  void (*log)(const char* message);
+} StickyHost;
+
+typedef struct StickyApp {
+  uint32_t api_version;
+  // Lowercase, no spaces: names the app's folder for its files.
+  const char* id;
+  const char* title;
+  const char* version;
+
+  void (*start)(const StickyHost* host);
+  void (*build)(void);
+  void (*action)(int action, int value, bool long_press);
+  // Optional. Side buttons and page keys: -1 for previous, +1 for next.
+  void (*nav)(int amount);
+  // Optional. Called on every pass of the firmware's loop.
+  void (*tick)(uint32_t now_ms);
+  // Optional. Return true when the app handled Back itself, such as closing a dialog.
+  bool (*back)(void);
+  // Optional. Called before the app is unloaded, to save its state.
+  void (*stop)(void);
+} StickyApp;
+
+typedef const StickyApp* (*StickyAppEntry)(void);
+
+#ifdef __cplusplus
+}
+#endif
