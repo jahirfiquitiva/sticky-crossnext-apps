@@ -1,6 +1,6 @@
 # Sticky CrossNext apps
 
-Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext), the CrossNext firmware for the Seeed reTerminal Sticky. You download them on the device from a catalog, and they open from **Apps > Downloaded apps** without flashing a new firmware.
+Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext), the CrossNext firmware for the Seeed reTerminal Sticky. You download them on the device with **Get apps**, and they open from **Apps > Downloaded apps** without flashing a new firmware.
 
 ## These apps are not mine
 
@@ -14,12 +14,9 @@ Where possible, an app includes its creator's code unchanged from their reposito
 
 If you enjoy an app, please star its original repository, since that is where the work was done.
 
-## Installing the catalog
+## Downloading apps
 
-1. Copy `plugin/sticky-apps` to `/plugins/sticky-apps` on the SD card.
-2. On the device, open **Settings > Connectivity > Plugins** and turn plugins on.
-3. Open **Home > Plugins > Sticky apps**, pick an app and download it.
-4. Open it from **Apps > Downloaded apps**.
+The catalog is built into Sticky CrossNext. On the device, open **Apps > Downloaded apps** and tap **Get apps**, then pick an app and download it. It shows up in the Downloaded apps list.
 
 ## Getting the apps from their sources
 
