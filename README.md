@@ -1,0 +1,54 @@
+# Sticky CrossNext apps
+
+Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext), the CrossNext firmware for the Seeed reTerminal Sticky. You download them on the device from a catalog, and they open from **Apps > Downloaded apps** without flashing a new firmware.
+
+## These apps are not mine
+
+I did not make these apps and I don't own them. Each one was made by the person credited below, in their own repository and under their own license. This repository only adapts them to the Sticky CrossNext app interface, so they can be downloaded instead of built into the firmware.
+
+Where possible, an app includes its creator's code unchanged from their repository, and only the screen code that connects it to the firmware is written here. If you made one of these apps and would like it changed or removed, please open an issue.
+
+| App | Creator | Original repository | License |
+| --- | --- | --- | --- |
+| Tower of Hanoi | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
+
+If you enjoy an app, please star its original repository, since that is where the work was done.
+
+## Installing the catalog
+
+1. Copy `plugin/sticky-apps` to `/plugins/sticky-apps` on the SD card.
+2. On the device, open **Settings > Connectivity > Plugins** and turn plugins on.
+3. Open **Home > Plugins > Sticky apps**, pick an app and download it.
+4. Open it from **Apps > Downloaded apps**.
+
+## Getting the apps from their sources
+
+`sources.tsv` lists each original repository and the commit the apps here are built from. To get them:
+
+```bash
+./scripts/fetch-sources.sh
+```
+
+That clones every repository into `sources/`, at the listed commit. To see which ones have changed since:
+
+```bash
+./scripts/fetch-sources.sh --check
+```
+
+To update an app to its creator's latest version, change its commit in `sources.tsv`, fetch again and build.
+
+## Building
+
+Building needs the Xtensa compiler that PlatformIO installs with the ESP32 platform, so building the firmware once is enough to have it.
+
+```bash
+./scripts/build.sh
+```
+
+Each app in `apps/` becomes `dist/<app>.elf`. Those files go in a GitHub release, which is where the catalog downloads them from.
+
+## Writing an app
+
+An app includes `sdk/StickyAppApi.h` and exports `sticky_app()`, which returns its `StickyApp`. The header documents every call. It is a copy of `src/sticky_apps/StickyAppApi.h` in the firmware, so the two need to change together.
+
+The firmware's libc exports only a few functions to apps, such as `memset`, `memcpy`, `strlen` and `malloc`. There is no `snprintf`, so the apps join text and numbers themselves.
