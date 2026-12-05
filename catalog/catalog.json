@@ -2,6 +2,7 @@
   {
     "id": "tower-of-hanoi",
     "title": "Tower of Hanoi",
+    "version": "1.0.0",
     "author": "z4b333",
     "description": "Move the whole stack from the left peg to the right one, one disc at a time, never a bigger disc on a smaller one. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",

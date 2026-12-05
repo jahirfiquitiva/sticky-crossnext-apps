@@ -24,6 +24,11 @@ extern "C" {
 
 #define STICKY_APP_API_VERSION 1
 
+// Use it for StickyApp.version: STICKY_APP_VERSION("1.0.0"). The version is stored after a marker,
+// so the apps catalog can read it from the file without loading the app.
+#define STICKY_APP_VERSION_MARKER "@sticky-app-version:"
+#define STICKY_APP_VERSION(version) (STICKY_APP_VERSION_MARKER version + sizeof(STICKY_APP_VERSION_MARKER) - 1)
+
 typedef struct StickyRect {
   int16_t x, y, w, h;
 } StickyRect;
@@ -67,6 +72,7 @@ typedef struct StickyApp {
   // Lowercase, no spaces: names the app's folder for its files.
   const char* id;
   const char* title;
+  // MAJOR.MINOR.PATCH, set with STICKY_APP_VERSION.
   const char* version;
 
   void (*start)(const StickyHost* host);

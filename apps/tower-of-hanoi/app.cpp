@@ -137,7 +137,7 @@ bool back() {
 void stop() { save(); }
 
 const StickyApp kApp = {
-    STICKY_APP_API_VERSION, "tower-of-hanoi", "Tower of Hanoi", "1.0.0", start, build, action, nullptr, nullptr, back,
+    STICKY_APP_API_VERSION, "tower-of-hanoi", "Tower of Hanoi", STICKY_APP_VERSION("1.0.0"), start, build, action, nullptr, nullptr, back,
     stop,
 };
 
