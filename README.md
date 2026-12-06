@@ -10,6 +10,7 @@ Where possible, an app includes its creator's code unchanged from their reposito
 
 | App | Creator | Original repository | License |
 | --- | --- | --- | --- |
+| Bingo Caller | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |
 | Blackjack | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Codebreaker | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Higher or Lower | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |

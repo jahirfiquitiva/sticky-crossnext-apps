@@ -61,5 +61,14 @@
     "description": "Play 21 against the dealer with 100 chips: hit, stand or double. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/blackjack.elf"
+  },
+  {
+    "id": "bingo-caller",
+    "title": "Bingo Caller",
+    "version": "1.0.0",
+    "author": "Srijith",
+    "description": "Calls bingo numbers for 30, 75, 80 or 90-ball games, and shows the board of numbers called. From PocketPlay by Srijith, MIT license.",
+    "repository": "https://github.com/jsrijith/pocketplay",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/bingo-caller.elf"
   }
 ]
