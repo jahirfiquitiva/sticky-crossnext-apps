@@ -144,3 +144,5 @@ const StickyApp kApp = {
 }  // namespace
 
 extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
+
+STICKY_APP_TYPE("game");

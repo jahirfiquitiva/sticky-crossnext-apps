@@ -1,6 +1,6 @@
 # Sticky CrossNext apps
 
-Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext), the CrossNext firmware for the Seeed reTerminal Sticky. You download them on the device with **Get apps**, and they open from **Apps > Downloaded apps** without flashing a new firmware.
+Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext), the CrossNext firmware for the Seeed reTerminal Sticky. You download them on the device from **Settings > App Store**, and they open from **Games** or **Apps** without flashing a new firmware.
 
 ## These apps are not mine
 
@@ -16,7 +16,7 @@ If you enjoy an app, please star its original repository, since that is where th
 
 ## Downloading apps
 
-The catalog is built into Sticky CrossNext. On the device, open **Apps > Downloaded apps** and tap **Get apps**, then pick an app and download it. It shows up in the Downloaded apps list.
+The catalog is built into Sticky CrossNext. On the device, open **Settings > App Store** and tap **Get apps and games**, then pick one and download it. Games show up in **Games** and apps in **Apps**.
 
 ## Getting the apps from their sources
 
@@ -48,6 +48,8 @@ Each app in `apps/` becomes `dist/<app>.elf`. Those files go in a GitHub release
 
 An app includes `sdk/StickyAppApi.h` and exports `sticky_app()`, which returns its `StickyApp`. The header documents every call. It is a copy of `src/sticky_apps/StickyAppApi.h` in the firmware, so the two need to change together.
 
-Set the app's version with `STICKY_APP_VERSION("1.0.0")`, and use the same version in `catalog/catalog.json`. **Get apps** reads the version from each downloaded file, so it can show when an app has an update.
+Set the app's version with `STICKY_APP_VERSION("1.0.0")`, and use the same version in `catalog/catalog.json`. The App Store reads the version from each downloaded file, so it can show when an app has an update.
+
+Set whether it's a game or an app with `STICKY_APP_TYPE("game")` or `STICKY_APP_TYPE("app")`, once at file scope. The firmware moves the file to `/games` or `/apps` to match, so it shows in **Games** or **Apps**. An app without a type stays in the folder it was copied to.
 
 The firmware's libc exports only a few functions to apps, such as `memset`, `memcpy`, `strlen` and `malloc`. There is no `snprintf`, so the apps join text and numbers themselves.

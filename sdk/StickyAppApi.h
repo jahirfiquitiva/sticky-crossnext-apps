@@ -29,6 +29,14 @@ extern "C" {
 #define STICKY_APP_VERSION_MARKER "@sticky-app-version:"
 #define STICKY_APP_VERSION(version) (STICKY_APP_VERSION_MARKER version + sizeof(STICKY_APP_VERSION_MARKER) - 1)
 
+// Use it once at file scope to choose the shelf folder: STICKY_APP_TYPE("game") lists the app
+// under Games and STICKY_APP_TYPE("app") under Apps. The firmware moves the file to /games or /apps
+// to match, and leaves an app without it in the folder it was copied to. We export the text so
+// the linker keeps it.
+#define STICKY_APP_TYPE_MARKER "@sticky-app-type:"
+#define STICKY_APP_TYPE(type) \
+  extern "C" __attribute__((visibility("default"), used)) const char sticky_app_type[] = STICKY_APP_TYPE_MARKER type
+
 typedef struct StickyRect {
   int16_t x, y, w, h;
 } StickyRect;
@@ -57,7 +65,7 @@ typedef struct StickyHost {
   // Asks for StickyApp.build to run again.
   void (*refresh)(void);
   uint32_t (*millis)(void);
-  // Leaves the app, back to the list of downloaded apps.
+  // Leaves the app, back to the folder it was opened from.
   void (*close)(void);
 
   // Files in the app's own folder, /apps/<id>/. Names cannot contain '/'.
