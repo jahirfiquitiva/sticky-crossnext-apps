@@ -25,5 +25,14 @@
     "description": "Press a light to flip it and its neighbors, and turn every light off. From PocketPlay by Srijith, with puzzles from Omer Faruk Inel's touch-licorice-apps, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/lights-out.elf"
+  },
+  {
+    "id": "memory",
+    "title": "Memory",
+    "version": "1.0.0",
+    "author": "z4b333",
+    "description": "Turn over two cards at a time and find every pair, on a 3 x 4, 4 x 4 or 5 x 5 grid. From sticky-toybox by z4b333, MIT license.",
+    "repository": "https://github.com/z4b333/sticky-toybox",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/memory.elf"
   }
 ]
