@@ -70,5 +70,14 @@
     "description": "Calls bingo numbers for 30, 75, 80 or 90-ball games, and shows the board of numbers called. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/bingo-caller.elf"
+  },
+  {
+    "id": "one-clue",
+    "title": "One Clue",
+    "version": "1.0.0",
+    "author": "Srijith",
+    "description": "Word cards for a cooperative party game: everyone writes a one-word clue for the chosen word. From PocketPlay by Srijith, MIT license.",
+    "repository": "https://github.com/jsrijith/pocketplay",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/one-clue.elf"
   }
 ]
