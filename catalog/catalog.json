@@ -79,5 +79,14 @@
     "description": "Word cards for a cooperative party game: everyone writes a one-word clue for the chosen word. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/one-clue.elf"
+  },
+  {
+    "id": "book-of-answers",
+    "title": "Book of Answers",
+    "version": "1.0.0",
+    "author": "limengdu",
+    "description": "Think of a question and ask the book for an answer, or the crystal ball for a yes or no. From reTerminal_Sticky_Bunny by limengdu, MIT license, with answers from DBinK's The-Book-of-Answers-Interpreter, Apache License 2.0.",
+    "repository": "https://github.com/limengdu/reTerminal_Sticky_Bunny",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/book-of-answers.elf"
   }
 ]

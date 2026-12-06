@@ -3,3 +3,4 @@
 # Raise a commit here to update an app to its creator's latest version.
 sticky-toybox	https://github.com/z4b333/sticky-toybox.git	d265f27ee7d10c029e96d1b16bfdee44fc44c51f	MIT
 pocketplay	https://github.com/jsrijith/pocketplay.git	5adb087eaf266e1ae90e0f4378e3e67dc2c39177	MIT
+reTerminal_Sticky_Bunny	https://github.com/limengdu/reTerminal_Sticky_Bunny.git	084ad9c0218544e250f11d96a1de9061db9f1f0c	MIT	/LICENSE /src/apps/book_of_answers/ /assets/book_of_answers/README.md /assets/book_of_answers/source/DATABASE_LICENSE.txt
