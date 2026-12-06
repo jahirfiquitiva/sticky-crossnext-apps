@@ -130,6 +130,87 @@ inline void symbol(const StickyHost* host, const int index, const int cx, const 
   }
 }
 
+/**
+ * Draws a card suit: 0 spade, 1 heart, 2 diamond, 3 club. Hearts and diamonds are outlined, as
+ * sticky-toybox draws them, because the screen has no red.
+ *
+ * @param host Host to draw with.
+ * @param suit Suit, 0 to 3.
+ * @param cx Center x.
+ * @param cy Center y.
+ * @param size Width and height of the suit.
+ */
+inline void suit(const StickyHost* host, const int suit, const int cx, const int cy, const int size) {
+  const int h = size / 2;
+  const int t = size / 10 + 2;
+  switch (suit) {
+    case 0:
+      triangle(host, cx, cy - h, cx - h, cy + h / 4, cx + h, cy + h / 4);
+      host->disc(cx - h / 2, cy + h / 5, h / 2, true);
+      host->disc(cx + h / 2, cy + h / 5, h / 2, true);
+      triangle(host, cx, cy, cx - h / 3, cy + h, cx + h / 3, cy + h);
+      break;
+    case 1:
+      host->disc(cx - h / 2, cy - h / 3, h / 2 + 1, true);
+      host->disc(cx + h / 2, cy - h / 3, h / 2 + 1, true);
+      host->disc(cx - h / 2, cy - h / 3, h / 2 + 1 - t, false);
+      host->disc(cx + h / 2, cy - h / 3, h / 2 + 1 - t, false);
+      host->fill(rect(cx - h + t, cy - h / 3, 2 * (h - t), t), false);
+      host->line(cx - h, cy - h / 4, cx, cy + h, t);
+      host->line(cx + h, cy - h / 4, cx, cy + h, t);
+      break;
+    case 2:
+      host->line(cx, cy - h, cx + h * 3 / 4, cy, t);
+      host->line(cx + h * 3 / 4, cy, cx, cy + h, t);
+      host->line(cx, cy + h, cx - h * 3 / 4, cy, t);
+      host->line(cx - h * 3 / 4, cy, cx, cy - h, t);
+      break;
+    default:
+      host->disc(cx, cy - h / 2, h / 2, true);
+      host->disc(cx - h / 2, cy + h / 6, h / 2, true);
+      host->disc(cx + h / 2, cy + h / 6, h / 2, true);
+      triangle(host, cx, cy, cx - h / 3, cy + h, cx + h / 3, cy + h);
+      break;
+  }
+}
+
+/**
+ * Draws a face-up card from sticky-toybox's deck.h numbering (card / 13 is the suit, card % 13
+ * the rank from ace to king): a frame, the rank in the corner and a large suit in the middle.
+ *
+ * @param host Host to draw with.
+ * @param area Where the card goes.
+ * @param card Card, 0 to 51.
+ */
+inline void card(const StickyHost* host, const StickyRect area, const int card) {
+  static constexpr const char* kRanks[13] = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
+  host->fill(area, false);
+  host->frame(area);
+  const int corner = area.w < 120 ? 32 : 44;
+  host->text(rect(area.x + 8, area.y + 6, corner + 16, corner), kRanks[card % 13],
+             area.w < 120 ? STICKY_FONT_BODY : STICKY_FONT_TITLE, STICKY_ALIGN_LEFT);
+  const int big = (area.w < area.h ? area.w : area.h) * 2 / 5;
+  suit(host, card / 13, area.x + area.w / 2, area.y + area.h / 2 + corner / 4, big);
+}
+
+/**
+ * Draws a face-down card: a frame with diagonal stripes.
+ *
+ * @param host Host to draw with.
+ * @param area Where the card goes.
+ */
+inline void cardBack(const StickyHost* host, const StickyRect area) {
+  host->fill(area, false);
+  host->frame(area);
+  for (int d = 12; d < area.w + area.h - 24; d += 14) {
+    const int x0 = area.x + 6 + (d < area.h - 12 ? 0 : d - (area.h - 12));
+    const int y0 = area.y + 6 + (d < area.h - 12 ? d : area.h - 12);
+    const int x1 = area.x + 6 + (d < area.w - 12 ? d : area.w - 12);
+    const int y1 = area.y + 6 + (d < area.w - 12 ? 0 : d - (area.w - 12));
+    host->line(x0, y0, x1, y1, 2);
+  }
+}
+
 // A small xorshift generator. Seed it from host->millis() in start().
 struct Random {
   uint32_t state = 0x9E3779B9u;
