@@ -12,6 +12,6 @@ for app in apps/*/; do
   "$CXX" -Os -std=gnu++17 -mlongcalls -fPIC -shared -nostdlib -nostartfiles \
     -fno-exceptions -fno-rtti -fno-threadsafe-statics -fvisibility=hidden \
     -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--strip-all \
-    -Isdk -Isources -o "dist/$name.elf" "$app"*.cpp -lgcc
+    -Isdk -Ikit -Isources -o "dist/$name.elf" "$app"*.cpp -lgcc
   echo "dist/$name.elf"
 done

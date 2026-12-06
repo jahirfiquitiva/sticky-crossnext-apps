@@ -52,4 +52,4 @@ Set the app's version with `STICKY_APP_VERSION("1.0.0")`, and use the same versi
 
 Set whether it's a game or an app with `STICKY_APP_TYPE("game")` or `STICKY_APP_TYPE("app")`, once at file scope. The firmware moves the file to `/games` or `/apps` to match, so it shows in **Games** or **Apps**. An app without a type stays in the folder it was copied to.
 
-The firmware's libc exports only a few functions to apps, such as `memset`, `memcpy`, `strlen` and `malloc`. There is no `snprintf`, so the apps join text and numbers themselves.
+The firmware's libc exports only a few functions to apps, such as `memset`, `memcpy`, `strlen` and `malloc`. There is no `snprintf`, `memmove` or C++ runtime, so `kit/sticky_kit.h` has what the apps here share: joining text and numbers, `memmove`, a random number generator, and drawing triangles.
