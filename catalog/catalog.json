@@ -16,5 +16,14 @@
     "description": "Three in a row, against a friend or the computer on Easy or Hard. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/tic-tac-toe.elf"
+  },
+  {
+    "id": "lights-out",
+    "title": "Lights Out",
+    "version": "1.0.0",
+    "author": "Srijith",
+    "description": "Press a light to flip it and its neighbors, and turn every light off. From PocketPlay by Srijith, with puzzles from Omer Faruk Inel's touch-licorice-apps, MIT license.",
+    "repository": "https://github.com/jsrijith/pocketplay",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/lights-out.elf"
   }
 ]
