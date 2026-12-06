@@ -10,6 +10,7 @@ Where possible, an app includes its creator's code unchanged from their reposito
 
 | App | Creator | Original repository | License |
 | --- | --- | --- | --- |
+| Tic-Tac-Toe | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |
 | Tower of Hanoi | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 
 If you enjoy an app, please star its original repository, since that is where the work was done.

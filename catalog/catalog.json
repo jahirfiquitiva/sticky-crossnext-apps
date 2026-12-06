@@ -7,5 +7,14 @@
     "description": "Move the whole stack from the left peg to the right one, one disc at a time, never a bigger disc on a smaller one. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/tower-of-hanoi.elf"
+  },
+  {
+    "id": "tic-tac-toe",
+    "title": "Tic-Tac-Toe",
+    "version": "1.0.0",
+    "author": "Srijith",
+    "description": "Three in a row, against a friend or the computer on Easy or Hard. From PocketPlay by Srijith, MIT license.",
+    "repository": "https://github.com/jsrijith/pocketplay",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/tic-tac-toe.elf"
   }
 ]
