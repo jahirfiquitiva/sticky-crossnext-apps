@@ -48,4 +48,6 @@ Each app in `apps/` becomes `dist/<app>.elf`. Those files go in a GitHub release
 
 An app includes `sdk/StickyAppApi.h` and exports `sticky_app()`, which returns its `StickyApp`. The header documents every call. It is a copy of `src/sticky_apps/StickyAppApi.h` in the firmware, so the two need to change together.
 
+Set the app's version with `STICKY_APP_VERSION("1.0.0")`, and use the same version in `catalog/catalog.json`. **Get apps** reads the version from each downloaded file, so it can show when an app has an update.
+
 The firmware's libc exports only a few functions to apps, such as `memset`, `memcpy`, `strlen` and `malloc`. There is no `snprintf`, so the apps join text and numbers themselves.
