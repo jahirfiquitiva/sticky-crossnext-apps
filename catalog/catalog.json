@@ -52,5 +52,14 @@
     "description": "Guess whether the next card is higher or lower, and keep the streak going. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/higher-or-lower.elf"
+  },
+  {
+    "id": "blackjack",
+    "title": "Blackjack",
+    "version": "1.0.0",
+    "author": "z4b333",
+    "description": "Play 21 against the dealer with 100 chips: hit, stand or double. From sticky-toybox by z4b333, MIT license.",
+    "repository": "https://github.com/z4b333/sticky-toybox",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/blackjack.elf"
   }
 ]
