@@ -1,0 +1,45 @@
+# Builds every app on each push and pull request. A version tag (v1.2.0) also attaches the apps to
+# that tag's release, which the catalog links through releases/latest/download/<app>.elf.
+name: Build apps
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      # The same compiler release PlatformIO installs for the firmware, so apps link the same way.
+      - name: Install the Xtensa compiler
+        run: |
+          curl -fsSL https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-linux-gnu.tar.xz \
+            | tar -xJ -C "$RUNNER_TEMP"
+          echo "CXX=$RUNNER_TEMP/xtensa-esp-elf/bin/xtensa-esp32s3-elf-g++" >> "$GITHUB_ENV"
+
+      - run: ./scripts/fetch-sources.sh
+      - run: ./scripts/build.sh
+
+      - name: Check every app carries its version and type
+        run: |
+          for elf in dist/*.elf; do
+            strings -a "$elf" | grep -q '@sticky-app-version:' || { echo "$elf has no version"; exit 1; }
+            strings -a "$elf" | grep -q '@sticky-app-type:' || { echo "$elf has no type"; exit 1; }
+          done
+
+      - name: Attach the apps to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/*.elf --clobber

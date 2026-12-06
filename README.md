@@ -42,7 +42,7 @@ Building needs the Xtensa compiler that PlatformIO installs with the ESP32 platf
 ./scripts/build.sh
 ```
 
-Each app in `apps/` becomes `dist/<app>.elf`. Those files go in a GitHub release, which is where the catalog downloads them from.
+Each app in `apps/` becomes `dist/<app>.elf`. Those files go in a GitHub release, which is where the catalog downloads them from. GitHub Actions builds every app on each push, and pushing a version tag such as `v1.1.0` attaches them to that tag's release.
 
 ## Writing an app
 
