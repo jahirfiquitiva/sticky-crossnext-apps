@@ -1,6 +1,6 @@
 # Sticky CrossNext apps
 
-Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext), the CrossNext firmware for the Seeed reTerminal Sticky. You download them on the device from **Settings > App Store**, and they open from **Games** or **Apps** without flashing a new firmware.
+Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext), the CrossNext firmware for the Seeed reTerminal Sticky. You download them on the device from **Settings > Connectivity > App Store**, and they open from **Games** or **Apps** without flashing a new firmware.
 
 ## These apps are not mine
 
@@ -16,7 +16,7 @@ If you enjoy an app, please star its original repository, since that is where th
 
 ## Downloading apps
 
-The catalog is built into Sticky CrossNext. On the device, open **Settings > App Store** and tap **Get apps and games**, then pick one and download it. Games show up in **Games** and apps in **Apps**.
+The catalog is built into Sticky CrossNext. On the device, open **Settings > Connectivity > App Store** and tap **Get apps and games**, then pick one and download it. Games show up in **Games** and apps in **Apps**.
 
 ## Getting the apps from their sources
 
