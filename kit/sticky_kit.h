@@ -65,6 +65,71 @@ inline void triangle(const StickyHost* host, int x0, int y0, int x1, int y1, int
   }
 }
 
+/**
+ * Draws one of the 12 symbols sticky-toybox's games use (game_symbols.h), with the host's shapes:
+ * disc, ring, square, triangle, diamond, plus, star, heart, cross, moon, bolt and framed dot.
+ *
+ * @param host Host to draw with.
+ * @param index Symbol, 0 to 11.
+ * @param cx Center x.
+ * @param cy Center y.
+ * @param size Width and height of the symbol.
+ */
+inline void symbol(const StickyHost* host, const int index, const int cx, const int cy, const int size) {
+  const int h = size / 2;
+  const int t = size / 8 + 2;
+  switch (index) {
+    case 0:
+      host->disc(cx, cy, h, true);
+      break;
+    case 1:
+      host->disc(cx, cy, h, true);
+      host->disc(cx, cy, h - t, false);
+      break;
+    case 2:
+      host->fill(rect(cx - h + 2, cy - h + 2, size - 4, size - 4), true);
+      break;
+    case 3:
+      triangle(host, cx, cy - h, cx - h, cy + h, cx + h, cy + h);
+      break;
+    case 4:
+      host->line(cx, cy - h, cx + h, cy, t);
+      host->line(cx + h, cy, cx, cy + h, t);
+      host->line(cx, cy + h, cx - h, cy, t);
+      host->line(cx - h, cy, cx, cy - h, t);
+      break;
+    case 5:
+      host->fill(rect(cx - h, cy - t, size, 2 * t), true);
+      host->fill(rect(cx - t, cy - h, 2 * t, size), true);
+      break;
+    case 6:
+      triangle(host, cx, cy - h, cx - h, cy + h / 2, cx + h, cy + h / 2);
+      triangle(host, cx, cy + h, cx - h, cy - h / 2, cx + h, cy - h / 2);
+      break;
+    case 7:
+      host->disc(cx - h / 2, cy - h / 3, h / 2 + 1, true);
+      host->disc(cx + h / 2, cy - h / 3, h / 2 + 1, true);
+      triangle(host, cx - h, cy - h / 4, cx + h, cy - h / 4, cx, cy + h);
+      break;
+    case 8:
+      host->line(cx - h, cy - h, cx + h, cy + h, t);
+      host->line(cx - h, cy + h, cx + h, cy - h, t);
+      break;
+    case 9:
+      host->disc(cx, cy, h, true);
+      host->disc(cx + h / 2 + 2, cy - h / 3, h - 2, false);
+      break;
+    case 10:
+      triangle(host, cx + size / 20, cy - h, cx - h + size * 3 / 20, cy + size / 10, cx + size / 20, cy + size / 10);
+      triangle(host, cx - size / 20, cy - size / 10, cx + h - size * 3 / 20, cy - size / 10, cx - size / 20, cy + h);
+      break;
+    default:
+      host->frame(rect(cx - h + 1, cy - h + 1, size - 2, size - 2));
+      host->disc(cx, cy, size / 8 + 1, true);
+      break;
+  }
+}
+
 // A small xorshift generator. Seed it from host->millis() in start().
 struct Random {
   uint32_t state = 0x9E3779B9u;
