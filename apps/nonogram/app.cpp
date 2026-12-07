@@ -136,5 +136,143 @@ void drawBoard(const StickyRect area) {
   }
 }
 
+void buildBoard(const StickyRect content) {
+  const int n = ng::sizeN(*state);
+  const int place = state->place[state->size];
+  char line[64];
+  char* end = put(put(put(putSize(line, n), "  ·  "), place + 1), "/");
+  end = put(end, ng::kBankPuzzles);
+  if (ng::solved(state->board))
+    put(end, "  ·  Solved!");
+  else if (ng::isDone(*state, state->size, place))
+    put(end, "  ·  Solved before");
+  else
+    put(put(end, "  ·  Solved "), ng::doneCount(*state, state->size));
+  host->text(rect(content.x, content.y, content.w, kStatusHeight), line, STICKY_FONT_BODY, STICKY_ALIGN_CENTER);
+
+  const int buttonsTop = content.y + content.h - kButtonHeight;
+  const int messageTop = buttonsTop - kGap - kMessageHeight;
+  const int boardTop = content.y + kStatusHeight + kGap;
+  drawBoard(rect(content.x, boardTop, content.w, messageTop - kGap - boardTop));
+  host->text(rect(content.x, messageTop, content.w, kMessageHeight), message(), STICKY_FONT_SMALL, STICKY_ALIGN_CENTER);
+
+  char size[8];
+  putSize(size, n);
+  const char* labels[] = {state->cross ? "X" : "FILL", "UNDO", "CLEAR", "NEXT", size};
+  const int actions[] = {kMode, kUndo, kClear, kNext, kSizes};
+  const int width = (content.w - 4 * kGap) / 5;
+  for (int b = 0; b < 5; ++b)
+    host->button(rect(content.x + b * (width + kGap), buttonsTop, width, kButtonHeight), labels[b], actions[b], 0,
+                 false);
+}
+
+void buildConfirm(const StickyRect content) {
+  const int n = ng::sizeN(*state);
+  char line[80];
+  put(put(put(put(putSize(put(line, "Clear every cell of "), n), " puzzle "), state->place[state->size] + 1), "? "),
+      "It can't be undone.");
+  const int buttonsTop = content.y + content.h - kButtonHeight;
+  host->text(rect(content.x, content.y, content.w, buttonsTop - kGap - content.y), line, STICKY_FONT_BODY,
+             STICKY_ALIGN_CENTER);
+  const int half = (content.w - kGap) / 2;
+  host->button(rect(content.x, buttonsTop, half, kButtonHeight), "KEEP", kKeep, 0, false);
+  host->button(rect(content.x + half + kGap, buttonsTop, half, kButtonHeight), "CLEAR", kConfirm, 0, true);
+}
+
+// Each size with how many of its puzzles are solved, the one you're on filled.
+void buildSizes(const StickyRect content) {
+  for (int s = 0; s < ng::kSizes; ++s) {
+    char label[32];
+    put(put(put(put(putSize(label, ng::kSizeList[s]), "  ·  Solved "), ng::doneCount(*state, s)), "/"),
+        ng::kBankPuzzles);
+    host->button(rect(content.x, content.y + s * (kButtonHeight + kGap), content.w, kButtonHeight), label, kSize, s,
+                 s == state->size);
+  }
+}
+
+void build() {
+  const StickyRect content = host->content();
+  switch (state->view) {
+    case ng::View::ConfirmClear:
+      host->header("CLEAR");
+      buildConfirm(content);
+      return;
+    case ng::View::Sizes:
+      host->header("BOARD SIZE");
+      buildSizes(content);
+      return;
+    default:
+      host->header("NONOGRAM");
+      buildBoard(content);
+  }
+}
+
+void apply(const ng::Change change) {
+  if (change == ng::Change::None) return;
+  if (change != ng::Change::View) save();
+  host->refresh();
+}
+
+// A hold always marks an X, whatever FILL or X says, as in PocketPlay.
+void action(const int id, const int value, const bool longPress) {
+  switch (id) {
+    case kCell:
+      return apply(ng::tapAt(*state, value, longPress));
+    case kMode:
+      return apply(ng::toggleMode(*state));
+    case kUndo:
+      return apply(ng::undoTap(*state));
+    case kClear:
+      return apply(ng::askClear(*state));
+    case kNext:
+      return apply(ng::stepPuzzle(*state, 1));
+    case kSizes:
+      return apply(ng::openSizes(*state));
+    case kSize:
+      return apply(ng::chooseSize(*state, value));
+    case kKeep:
+      return apply(ng::closePage(*state));
+    case kConfirm:
+      return apply(ng::confirmClear(*state));
+    default:
+      return;
+  }
+}
+
+// The side buttons go to the previous and next puzzle, as PocketPlay's Up and Down buttons do.
+void nav(const int amount) { apply(ng::stepPuzzle(*state, amount)); }
+
+// Back closes the clear check or the size page before it leaves the app.
+bool back() {
+  const ng::Change change = ng::closePage(*state);
+  apply(change);
+  return change != ng::Change::None;
+}
+
+void stop() {
+  save();
+  delete state;
+  state = nullptr;
+}
+
+// Version 2, because comparing clues compiles to memcmp, which older firmware does not export.
+const StickyApp kApp = {
+    STICKY_APP_API_VERSION,
+    "nonogram",
+    "Nonogram",
+    STICKY_APP_VERSION("1.0.0"),
+    start,
+    build,
+    action,
+    nav,
+    nullptr,
+    back,
+    stop,
+    nullptr,
+};
 
 }  // namespace
+
+extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
+
+STICKY_APP_TYPE("game");
