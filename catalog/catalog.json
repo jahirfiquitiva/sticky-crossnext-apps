@@ -128,9 +128,9 @@
   {
     "id": "dice-roller",
     "title": "Dice Roller",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "Srijith",
-    "description": "Roll two six-sided dice for any board game, with their total and a count of the rolls. From PocketPlay by Srijith, MIT license.",
+    "description": "Roll one or two six-sided dice for any board game, with their total and a count of the rolls. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/dice-roller.elf"
   }

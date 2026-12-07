@@ -13,7 +13,7 @@ using kit::rect;
 
 namespace dr = diceroller;
 
-enum Action { kRoll = 1, kReset };
+enum Action { kRoll = 1, kReset, kCount };
 
 constexpr int kButtonHeight = 64;
 constexpr int kGap = 12;
@@ -37,6 +37,8 @@ constexpr Pip kPips[dr::kFaces][6] = {
 const StickyHost* host = nullptr;
 dr::Roll roll;
 dr::Source source;
+// PocketPlay always rolls two dice. With one, we roll both the same way and show the first.
+uint8_t shown = dr::kDice;
 
 // After a reset the save is empty, which loads as blank dice.
 void save() {
@@ -51,6 +53,8 @@ void start(const StickyHost* stickyHost) {
   uint8_t data[1 + dr::SAVE_BYTES];
   uint32_t length = 0;
   if (host->load("roll", data, sizeof(data), &length) && length > 1) dr::unpack(data[0], data + 1, length - 1, roll);
+  uint8_t count = 0;
+  if (host->load("dice", &count, 1, &length) && length == 1 && count >= 1 && count <= dr::kDice) shown = count;
 }
 
 // Before the first roll the dice are blank.
@@ -73,11 +77,12 @@ void build() {
   const int dieTop = content.y + (buttonsTop - kGap - content.y - groupHeight) / 2;
   const int totalTop = dieTop + die + 2 * kGap;
   const bool rolled = dr::rolled(roll);
-  for (int d = 0; d < dr::kDice; ++d) drawDie(content.x + d * (die + kDieGap), dieTop, die, rolled ? roll.dice[d] : 0);
+  const int diceLeft = content.x + (content.w - shown * die - (shown - 1) * kDieGap) / 2;
+  for (int d = 0; d < shown; ++d) drawDie(diceLeft + d * (die + kDieGap), dieTop, die, rolled ? roll.dice[d] : 0);
 
   char line[24];
   if (rolled)
-    put(put(line, "Total "), dr::total(roll));
+    put(put(line, "Total "), shown == 1 ? roll.dice[0] : dr::total(roll));
   else
     put(line, "Tap Roll");
   host->frame(rect(content.x, totalTop, content.w, kTotalHeight));
@@ -86,9 +91,11 @@ void build() {
   host->text(rect(content.x, totalTop + kTotalHeight + kGap, content.w, kCountHeight), line, STICKY_FONT_BODY,
              STICKY_ALIGN_CENTER);
 
-  const int half = (content.w - kGap) / 2;
-  host->button(rect(content.x, buttonsTop, half, kButtonHeight), "RESET", kReset, 0, false);
-  host->button(rect(content.x + half + kGap, buttonsTop, half, kButtonHeight), "ROLL", kRoll, 0, true);
+  const int third = (content.w - 2 * kGap) / 3;
+  host->button(rect(content.x, buttonsTop, third, kButtonHeight), "RESET", kReset, 0, false);
+  host->button(rect(content.x + third + kGap, buttonsTop, third, kButtonHeight), shown == 1 ? "1 DIE" : "2 DICE",
+               kCount, 0, false);
+  host->button(rect(content.x + 2 * (third + kGap), buttonsTop, third, kButtonHeight), "ROLL", kRoll, 0, true);
 }
 
 // PocketPlay mixes in the microsecond of the tap. The host only has milliseconds, which still
@@ -98,6 +105,9 @@ void action(const int id, int, bool) {
     dr::roll(roll, source, host->millis());
   } else if (id == kReset && dr::rolled(roll)) {
     dr::reset(roll);
+  } else if (id == kCount) {
+    shown = shown == 1 ? dr::kDice : 1;
+    host->save("dice", &shown, 1);
   } else {
     return;
   }
@@ -109,7 +119,7 @@ void action(const int id, int, bool) {
 void nav(int) { action(kRoll, 0, false); }
 
 const StickyApp kApp = {
-    1, "dice-roller", "Dice Roller", STICKY_APP_VERSION("1.0.0"), start, build, action, nav, nullptr, nullptr, nullptr,
+    1, "dice-roller", "Dice Roller", STICKY_APP_VERSION("1.1.0"), start, build, action, nav, nullptr, nullptr, nullptr,
 };
 
 }  // namespace
