@@ -11,8 +11,9 @@
  * screen through CrossNext's own header, buttons and text, and `action` reports a tap on
  * something `build` drew.
  *
- * The firmware refuses an app built for another STICKY_APP_API_VERSION. Anything added
- * later goes at the end of a struct, with the version raised, so older apps keep loading.
+ * The firmware refuses an app built for a newer STICKY_APP_API_VERSION than its own. Anything
+ * added later goes at the end of a struct, with the version raised, so older apps keep loading.
+ * An app only uses what its own version has, and the firmware only reads what the app's has.
  */
 
 #include <stdbool.h>
@@ -22,7 +23,7 @@
 extern "C" {
 #endif
 
-#define STICKY_APP_API_VERSION 1
+#define STICKY_APP_API_VERSION 2
 
 // Use it for StickyApp.version: STICKY_APP_VERSION("1.0.0"). The version is stored after a marker,
 // so the apps catalog can read it from the file without loading the app.
@@ -73,6 +74,13 @@ typedef struct StickyHost {
   bool (*save)(const char* name, const void* buffer, uint32_t length);
 
   void (*log)(const char* message);
+
+  // Added in version 2.
+  // Like text, on up to max_lines lines. Text that does not fit shrinks, then ends with "...".
+  void (*paragraph)(StickyRect rect, const char* text, int font, int align, int max_lines);
+  // Opens the keyboard. What was typed comes back through StickyApp.text_entered with this
+  // action, unless the user leaves the keyboard with Back.
+  void (*ask_text)(const char* title, const char* initial, uint32_t max_length, int action);
 } StickyHost;
 
 typedef struct StickyApp {
@@ -94,6 +102,9 @@ typedef struct StickyApp {
   bool (*back)(void);
   // Optional. Called before the app is unloaded, to save its state.
   void (*stop)(void);
+
+  // Added in version 2. Optional. Receives the text typed after ask_text.
+  void (*text_entered)(int action, const char* text);
 } StickyApp;
 
 typedef const StickyApp* (*StickyAppEntry)(void);

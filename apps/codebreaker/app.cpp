@@ -151,7 +151,7 @@ void action(const int id, const int value, bool) {
 void stop() { save(); }
 
 const StickyApp kApp = {
-    STICKY_APP_API_VERSION, "codebreaker", "Codebreaker", STICKY_APP_VERSION("1.0.0"), start, build, action, nullptr,
+    1, "codebreaker", "Codebreaker", STICKY_APP_VERSION("1.0.0"), start, build, action, nullptr,
     nullptr, nullptr, stop,
 };
 

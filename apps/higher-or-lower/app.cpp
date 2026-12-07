@@ -125,7 +125,7 @@ void nav(const int amount) {
 void stop() { save(); }
 
 const StickyApp kApp = {
-    STICKY_APP_API_VERSION, "higher-or-lower", "Higher or Lower", STICKY_APP_VERSION("1.0.0"), start, build, action,
+    1, "higher-or-lower", "Higher or Lower", STICKY_APP_VERSION("1.0.0"), start, build, action,
     nav, nullptr, nullptr, stop,
 };
 

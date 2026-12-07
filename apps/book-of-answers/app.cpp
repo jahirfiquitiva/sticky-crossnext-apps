@@ -67,7 +67,7 @@ void tick(const uint32_t now) {
 }
 
 const StickyApp kApp = {
-    STICKY_APP_API_VERSION, "book-of-answers", "Book of Answers", STICKY_APP_VERSION("1.0.0"), start, build, action,
+    1, "book-of-answers", "Book of Answers", STICKY_APP_VERSION("1.0.0"), start, build, action,
     nullptr, tick, nullptr, nullptr,
 };
 
