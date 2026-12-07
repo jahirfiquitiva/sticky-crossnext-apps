@@ -1,0 +1,6 @@
+sticky-os/firmware/sticky-os/tutor7_core.cpp
+sticky-os/firmware/sticky-os/tutor7_lessons.cpp
+sticky-os/firmware/sticky-os/tutor7_text.cpp
+sticky-os/firmware/sticky-os/tutor7_u4.cpp
+sticky-os/firmware/sticky-os/tutor7_u5.cpp
+sticky-os/firmware/sticky-os/tutor7_u6.cpp
