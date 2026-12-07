@@ -97,5 +97,14 @@
     "description": "Flip one, five or ten coins and keep a tally of heads and tails. After the Coin tool in sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/coin-flip.elf"
+  },
+  {
+    "id": "decision-picker",
+    "title": "Decision Picker",
+    "version": "1.0.0",
+    "author": "z4b333",
+    "description": "Type up to 50 choices and let it pick one at random. After the Decision Picker tool in sticky-toybox by z4b333, MIT license. Needs the latest Sticky CrossNext firmware.",
+    "repository": "https://github.com/z4b333/sticky-toybox",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/decision-picker.elf"
   }
 ]
