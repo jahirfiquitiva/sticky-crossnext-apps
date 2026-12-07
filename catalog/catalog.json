@@ -106,5 +106,14 @@
     "description": "Type up to 50 choices and let it pick one at random. After the Decision Picker tool in sticky-toybox by z4b333, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/z4b333/sticky-toybox",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/decision-picker.elf"
+  },
+  {
+    "id": "geometry-tutor",
+    "title": "Geometry Tutor",
+    "version": "1.0.0",
+    "author": "The Sticky OS contributors",
+    "description": "21 lessons of 7th-grade geometry, from quadrilaterals to similarity and the Pythagorean theorem, with theory, worked examples and generated practice exercises. Tutor7 from Sticky OS, MIT license. Needs the latest Sticky CrossNext firmware.",
+    "repository": "https://github.com/Sticky-OS/sticky-os",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/geometry-tutor.elf"
   }
 ]

@@ -157,3 +157,155 @@ void buildPages(const StickyRect content) {
   else
     host->button(rect(content.x + half + kGap, buttonsTop, half, kButtonHeight), "PRACTICE", kPractice, 0, true);
 }
+
+void buildPractice(const StickyRect content) {
+  host->header(t7::lessonNumber(lesson().slot));
+  char line[64];
+  put(put(put(put(put(line, "Exercise "), step + 1), " / "), lesson().nSteps), "  ·  Practice");
+  host->text(rect(content.x, content.y, content.w, 32), line, STICKY_FONT_SMALL, STICKY_ALIGN_LEFT);
+
+  const bool answered = picked >= 0;
+  const int optionHeight = 64;
+  const int buttonsTop = content.y + content.h - kButtonHeight;
+  const int optionsTop = buttonsTop - kGap - 2 * optionHeight - kGap;
+  const int textTop = content.y + 36;
+  const int textHeight = optionsTop - kGap - textTop;
+  // The question takes the top, and once answered or hinted, the reason or the clue takes the rest.
+  const char* extra = answered ? (picked == exercise.correct ? exercise.solution
+                                                             : (exercise.why[picked][0] ? exercise.why[picked]
+                                                                                        : exercise.solution))
+                      : hint ? exercise.clue[hint - 1]
+                             : nullptr;
+  const int questionHeight = extra ? textHeight * 2 / 5 : textHeight;
+  host->paragraph(rect(content.x, textTop, content.w, questionHeight), readable(exercise.text), STICKY_FONT_BODY,
+                  STICKY_ALIGN_LEFT, questionHeight / 28);
+  if (extra) {
+    const StickyRect box = rect(content.x, textTop + questionHeight + 4, content.w, textHeight - questionHeight - 4);
+    host->frame(box);
+    prose(rect(box.x + 10, box.y + 6, box.w - 20, box.h - 12), extra, STICKY_FONT_SMALL);
+  }
+
+  const int half = (content.w - kGap) / 2;
+  for (int i = 0; i < exercise.nopt; ++i) {
+    const StickyRect option =
+        rect(content.x + (i % 2) * (half + kGap), optionsTop + (i / 2) * (optionHeight + kGap), half, optionHeight);
+    // Once answered, the right option is filled and the picked wrong one keeps its frame and a mark.
+    host->button(option, readable(exercise.opt[i]), kOption, i, answered && i == exercise.correct);
+    if (answered && i == picked && i != exercise.correct) host->line(option.x + 8, option.y + 8, option.x + 28, option.y + 28, 4);
+  }
+  if (answered)
+    host->button(rect(content.x, buttonsTop, content.w, kButtonHeight),
+                 step + 1 < lesson().nSteps ? "NEXT EXERCISE" : "SEE THE SCORE", kNext, 0, true);
+  else if (hint < 2)
+    host->button(rect(content.x, buttonsTop, content.w, kButtonHeight), hint ? "ANOTHER HINT" : "HINT", kHint, 0,
+                 false);
+}
+
+void buildResult(const StickyRect content) {
+  host->header(t7::lessonNumber(lesson().slot));
+  char line[64];
+  put(put(put(put(line, "You got "), score), " of "), lesson().nSteps);
+  host->text(rect(content.x, content.y + content.h / 3, content.w, 48), line, STICKY_FONT_TITLE, STICKY_ALIGN_CENTER);
+  if (lesson().slot < kMaxSlots && best[lesson().slot]) {
+    put(put(put(line, "Best "), best[lesson().slot]), "%");
+    host->text(rect(content.x, content.y + content.h / 3 + 56, content.w, 40), line, STICKY_FONT_BODY,
+               STICKY_ALIGN_CENTER);
+  }
+  const int buttonsTop = content.y + content.h - kButtonHeight;
+  const int half = (content.w - kGap) / 2;
+  host->button(rect(content.x, buttonsTop, half, kButtonHeight), "LESSONS", kList, 0, false);
+  host->button(rect(content.x + half + kGap, buttonsTop, half, kButtonHeight), "PRACTICE AGAIN", kPractice, 0, true);
+}
+
+void build() {
+  const StickyRect content = host->content();
+  switch (view) {
+    case View::List:
+      buildList(content);
+      break;
+    case View::Pages:
+      buildPages(content);
+      break;
+    case View::Practice:
+      buildPractice(content);
+      break;
+    case View::Result:
+      buildResult(content);
+      break;
+  }
+}
+
+void action(const int id, const int value, bool) {
+  switch (id) {
+    case kLesson:
+      lessonIndex = value;
+      page = 0;
+      view = View::Pages;
+      break;
+    case kListPage:
+      listPage += value;
+      if (listPage < 0) listPage = 0;
+      break;
+    case kPage:
+      page += value;
+      if (page < 0) page = 0;
+      break;
+    case kPractice:
+      step = 0;
+      score = 0;
+      makeExercise();
+      view = View::Practice;
+      break;
+    case kOption:
+      if (picked >= 0 || value >= exercise.nopt) return;
+      picked = value;
+      if (picked == exercise.correct && hint == 0) ++score;
+      break;
+    case kHint:
+      if (hint < 2) ++hint;
+      break;
+    case kNext:
+      if (++step < lesson().nSteps) {
+        makeExercise();
+        break;
+      }
+      view = View::Result;
+      if (lesson().slot < kMaxSlots) {
+        const int percent = score * 100 / lesson().nSteps;
+        if (percent > best[lesson().slot]) best[lesson().slot] = static_cast<uint8_t>(percent);
+        save();
+      }
+      break;
+    case kList:
+      view = View::List;
+      break;
+    default:
+      return;
+  }
+  host->refresh();
+}
+
+// Back goes up one level, to the lesson's pages and then the list, before it leaves the app.
+bool back() {
+  if (view == View::List) return false;
+  view = view == View::Pages ? View::List : View::Pages;
+  host->refresh();
+  return true;
+}
+
+// The side buttons turn the pages of a lesson and of the list.
+void nav(const int amount) {
+  if (view == View::Pages) action(kPage, amount, false);
+  else if (view == View::List) action(kListPage, amount, false);
+}
+
+const StickyApp kApp = {
+    STICKY_APP_API_VERSION, "geometry-tutor", "Geometry Tutor", STICKY_APP_VERSION("1.0.0"), start, build, action,
+    nav, nullptr, back, nullptr, nullptr,
+};
+
+}  // namespace
+
+extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
+
+STICKY_APP_TYPE("app");
