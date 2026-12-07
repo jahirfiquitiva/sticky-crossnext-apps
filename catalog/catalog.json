@@ -124,5 +124,14 @@
     "description": "Fill the cells so every row and column matches its clue, and reveal the picture. 600 puzzles in four sizes. From PocketPlay by Srijith, with puzzles from Omer Faruk Inel's touch-licorice-apps, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/jsrijith/pocketplay",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/nonogram.elf"
+  },
+  {
+    "id": "dice-roller",
+    "title": "Dice Roller",
+    "version": "1.0.0",
+    "author": "Srijith",
+    "description": "Roll two six-sided dice for any board game, with their total and a count of the rolls. From PocketPlay by Srijith, MIT license.",
+    "repository": "https://github.com/jsrijith/pocketplay",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/dice-roller.elf"
   }
 ]
