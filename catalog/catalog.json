@@ -88,5 +88,14 @@
     "description": "Think of a question and ask the book for an answer, or the crystal ball for a yes or no. From reTerminal_Sticky_Bunny by limengdu, MIT license, with answers from DBinK's The-Book-of-Answers-Interpreter, Apache License 2.0.",
     "repository": "https://github.com/limengdu/reTerminal_Sticky_Bunny",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/book-of-answers.elf"
+  },
+  {
+    "id": "coin-flip",
+    "title": "Coin Flip",
+    "version": "1.0.0",
+    "author": "z4b333",
+    "description": "Flip one, five or ten coins and keep a tally of heads and tails. After the Coin tool in sticky-toybox by z4b333, MIT license.",
+    "repository": "https://github.com/z4b333/sticky-toybox",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/coin-flip.elf"
   }
 ]
