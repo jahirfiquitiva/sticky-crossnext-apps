@@ -20,6 +20,7 @@ Where possible, an app includes its creator's code unchanged from their reposito
 | Higher or Lower | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Lights Out | [Srijith](https://github.com/jsrijith), with puzzles from [Omer Faruk Inel](https://github.com/omer-faruq-xteink) | [PocketPlay](https://github.com/jsrijith/pocketplay), [touch-licorice-apps](https://github.com/omer-faruq-xteink/touch-licorice-apps) | MIT |
 | Memory | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
+| Nonogram | [Srijith](https://github.com/jsrijith), with puzzles from [Omer Faruk Inel](https://github.com/omer-faruq-xteink) | [PocketPlay](https://github.com/jsrijith/pocketplay), [touch-licorice-apps](https://github.com/omer-faruq-xteink/touch-licorice-apps) | MIT |
 | One Clue | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |
 | Tic-Tac-Toe | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |
 | Tower of Hanoi | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |

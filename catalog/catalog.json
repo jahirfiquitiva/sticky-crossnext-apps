@@ -115,5 +115,14 @@
     "description": "21 lessons of 7th-grade geometry, from quadrilaterals to similarity and the Pythagorean theorem, with theory, worked examples and generated practice exercises. Tutor7 from Sticky OS, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/Sticky-OS/sticky-os",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/geometry-tutor.elf"
+  },
+  {
+    "id": "nonogram",
+    "title": "Nonogram",
+    "version": "1.0.0",
+    "author": "Srijith",
+    "description": "Fill the cells so every row and column matches its clue, and reveal the picture. 600 puzzles in four sizes. From PocketPlay by Srijith, with puzzles from Omer Faruk Inel's touch-licorice-apps, MIT license. Needs the latest Sticky CrossNext firmware.",
+    "repository": "https://github.com/jsrijith/pocketplay",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/nonogram.elf"
   }
 ]
