@@ -29,7 +29,7 @@ Where possible, an app includes its creator's code unchanged from their reposito
 
 If you enjoy an app, please star its original repository, since that is where the work was done.
 
-Most of these apps were chosen from the ones [loitq07](https://github.com/loitq07) offers in the App Store of [CrossNext for Sticky](https://github.com/loitq07/CrossNext-for-Sticky), which first brought them to the Sticky. This repository builds them again from their creators' code, because loitq07's app files only run on his firmware.
+Most of these apps were chosen from the ones [@loitq07](https://github.com/loitq07) offers in the App Store of [CrossNext for Sticky](https://github.com/loitq07/CrossNext-for-Sticky), which first brought them to the Sticky. This repository builds them again from their creators' code, because [@loitq07](https://github.com/loitq07)'s app files only run on his firmware.
 
 ## Downloading apps
 
