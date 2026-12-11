@@ -151,3 +151,170 @@ void readArray(Element element) {
   for (skipSpace(); *cursor && *cursor != ']'; skipSpace()) element();
   if (*cursor == ']') ++cursor;
 }
+
+int readPlan() {
+  int defaultRest = 90;
+  readObject([&](const char* key) {
+    if (!std::strcmp(key, "rest")) {
+      defaultRest = readNumber();
+    } else if (!std::strcmp(key, "sections")) {
+      readArray([&] {
+        Section* target = sectionCount < kMaxSections ? &sections[sectionCount++] : nullptr;
+        if (!target) return skipValue();
+        *target = Section{"", "", {}, 0};
+        readObject([&](const char* sectionKey) {
+          if (!std::strcmp(sectionKey, "title")) {
+            target->title = readString();
+          } else if (!std::strcmp(sectionKey, "subtitle")) {
+            target->subtitle = readString();
+          } else if (!std::strcmp(sectionKey, "items")) {
+            readArray([&] {
+              Item* entry = target->count < kMaxItems ? &target->items[target->count++] : nullptr;
+              if (!entry) return skipValue();
+              *entry = Item{"", "", "", ""};
+              readObject([&](const char* itemKey) {
+                const char** field = !std::strcmp(itemKey, "id")     ? &entry->id
+                                     : !std::strcmp(itemKey, "name") ? &entry->name
+                                     : !std::strcmp(itemKey, "sets") ? &entry->sets
+                                     : !std::strcmp(itemKey, "note") ? &entry->note
+                                                                     : nullptr;
+                if (field)
+                  *field = readString();
+                else
+                  skipValue();
+              });
+            });
+          } else {
+            skipValue();
+          }
+        });
+      });
+    } else {
+      skipValue();
+    }
+  });
+  return defaultRest;
+}
+
+// --- Files
+
+void pictureName(char* out, const char* prefix, const char* id) { *put(put(put(out, prefix), id), ".bin") = '\0'; }
+
+void loadThumbs() {
+  for (bool& loaded : thumbLoaded) loaded = false;
+  if (!thumbs) return;
+  char name[32];
+  uint32_t length = 0;
+  for (int i = 0; i < sections[section].count; ++i) {
+    pictureName(name, "img-", sections[section].items[i].id);
+    thumbLoaded[i] = host->load(name, thumbs + i * kThumbBytes, kThumbBytes, &length) && length == kThumbBytes;
+  }
+}
+
+void saveRest() { host->save("rest", rest, sizeof(rest)); }
+
+void start(const StickyHost* stickyHost) {
+  host = stickyHost;
+  planText = static_cast<char*>(std::malloc(kPlanCapacity + 1));
+  thumbs = static_cast<uint8_t*>(std::malloc(kMaxItems * kThumbBytes));
+  uint32_t length = 0;
+  if (!planText || !host->load("plan.json", planText, kPlanCapacity, &length)) return;
+  planText[length] = '\0';
+  cursor = planText;
+  const int defaultRest = readPlan();
+  if (!host->load("rest", rest, sizeof(rest), &length) || length != sizeof(rest))
+    for (int16_t& seconds : rest) seconds = static_cast<int16_t>(defaultRest);
+}
+
+void stop() {
+  std::free(planText);
+  std::free(thumbs);
+  planText = nullptr;
+  thumbs = nullptr;
+}
+
+// --- Rest timer
+
+char* restClock(char* out, const int seconds) {
+  return put(put(put(out, seconds / 60), seconds % 60 < 10 ? ":0" : ":"), seconds % 60);
+}
+
+int secondsLeft() {
+  const int32_t ms = static_cast<int32_t>(restEndsAt - host->millis());
+  return ms > 0 ? (ms + 999) / 1000 : 0;
+}
+
+void stopRest() {
+  resting = false;
+  alarmsLeft = 0;
+  host->keep_awake(false);
+}
+
+void buildRestBar(const StickyRect content) {
+  const int y = content.y + content.h - kBar;
+  const int side = 72;
+  char label[24];
+  if (alarmsLeft > 0)
+    *put(label, "LISTO") = '\0';
+  else if (resting)
+    *restClock(put(label, "DESCANSO "), secondsLeft()) = '\0';
+  else
+    *restClock(put(label, "DESCANSO "), rest[section]) = '\0';
+  host->button(rect(content.x, y, side, kBar), "-", kRestLess, 0, false);
+  host->button(rect(content.x + side + kGap, y, content.w - 2 * (side + kGap), kBar), label, kRest, 0,
+               resting || alarmsLeft > 0);
+  host->button(rect(content.x + content.w - side, y, side, kBar), "+", kRestMore, 0, false);
+}
+
+// --- Screens
+
+void buildHome(const StickyRect content) {
+  host->header("GYM");
+  if (!sectionCount) {
+    host->paragraph(content, "Copia plan.json y sus imágenes a /apps/gym/ en la tarjeta.", STICKY_FONT_BODY,
+                    STICKY_ALIGN_CENTER, 4);
+    return;
+  }
+  const int height = 88;
+  for (int i = 0; i < sectionCount; ++i) {
+    const StickyRect row = rect(content.x, content.y + i * (height + kGap), content.w, height);
+    host->frame(row);
+    host->text(rect(row.x + 16, row.y + 8, row.w - 32, 40), sections[i].title, STICKY_FONT_TITLE, STICKY_ALIGN_LEFT);
+    char line[96];
+    *put(put(put(put(line, sections[i].count), " ejercicios"), *sections[i].subtitle ? " · " : ""),
+         sections[i].subtitle) = '\0';
+    host->text(rect(row.x + 16, row.y + 48, row.w - 32, 32), line, STICKY_FONT_SMALL, STICKY_ALIGN_LEFT);
+    host->hit(row, kSection, i);
+  }
+}
+
+int rowsPerPage(const StickyRect content) { return (content.h - kBar - kGap - 48) / kRow; }
+
+void buildSection(const StickyRect content) {
+  const Section& current = sections[section];
+  host->header(current.title);
+  const int perPage = rowsPerPage(content);
+  const int pages = (current.count + perPage - 1) / perPage;
+  for (int i = page * perPage; i < current.count && i < (page + 1) * perPage; ++i) {
+    const StickyRect row = rect(content.x, content.y + (i - page * perPage) * kRow, content.w, kRow - kGap);
+    if (thumbLoaded[i])
+      host->bitmap(rect(row.x, row.y, kThumb, kThumb), thumbs + i * kThumbBytes);
+    else
+      host->frame(rect(row.x, row.y, kThumb, kThumb));
+    const int textX = row.x + kThumb + 16;
+    host->paragraph(rect(textX, row.y + 4, row.x + row.w - textX, 56), current.items[i].name, STICKY_FONT_BODY,
+                    STICKY_ALIGN_LEFT, 2);
+    host->text(rect(textX, row.y + 60, row.x + row.w - textX, 32), current.items[i].sets, STICKY_FONT_SMALL,
+               STICKY_ALIGN_LEFT);
+    host->hit(row, kItem, i);
+  }
+  if (pages > 1) {
+    const int y = content.y + content.h - kBar - kGap - 48;
+    char label[16];
+    *put(put(put(label, page + 1), " / "), pages) = '\0';
+    host->button(rect(content.x, y, 72, 48), "<", kPage, -1, false);
+    host->text(rect(content.x + 72, y, content.w - 144, 48), label, STICKY_FONT_BODY, STICKY_ALIGN_CENTER);
+    host->button(rect(content.x + content.w - 72, y, 72, 48), ">", kPage, 1, false);
+  }
+  buildRestBar(content);
+}
