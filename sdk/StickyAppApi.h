@@ -53,6 +53,7 @@ enum StickyFont { STICKY_FONT_SMALL = 0, STICKY_FONT_BODY = 1, STICKY_FONT_TITLE
 enum StickyAlign { STICKY_ALIGN_LEFT = 0, STICKY_ALIGN_CENTER = 1, STICKY_ALIGN_RIGHT = 2 };
 enum StickySound { STICKY_SOUND_CLICK = 0, STICKY_SOUND_ALARM = 1 };
 enum StickyTouch { STICKY_TOUCH_DOWN = 0, STICKY_TOUCH_MOVE = 1, STICKY_TOUCH_UP = 2 };
+enum StickyIcon { STICKY_ICON_INFO = 0, STICKY_ICON_SETTINGS = 1 };
 
 typedef struct StickyHost {
   uint32_t api_version;
@@ -101,6 +102,8 @@ typedef struct StickyHost {
   // Draws a black and white image the size of rect, such as a drawing the app keeps. Each row is
   // (rect.w + 7) / 8 bytes, the first pixel is the highest bit, and a set bit is black.
   void (*bitmap)(StickyRect rect, const uint8_t* bits);
+  // Like header, with a StickyIcon at its right that calls StickyApp.action with this action.
+  void (*header_icon)(const char* title, int icon, int action);
 } StickyHost;
 
 typedef struct StickyApp {
