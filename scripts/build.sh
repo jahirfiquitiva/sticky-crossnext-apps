@@ -11,6 +11,8 @@ for app in apps/*/; do
   # a line, so each is compiled on its own as its creator builds it.
   extra=""
   [ -f "${app}sources.txt" ] && extra=$(sed 's|^|sources/|' "${app}sources.txt")
+  # Folders under sources/ that the creator's code includes headers from, one a line.
+  [ -f "${app}includes.txt" ] && extra="$extra $(sed 's|^|-Isources/|' "${app}includes.txt")"
   # The same flags Espressif's elf_loader uses for shared objects, plus no exceptions or RTTI,
   # because the firmware exports no C++ runtime to apps. Switches are compiled without lookup
   # tables, because the linker fails an assertion on their relocations in large apps such as
