@@ -6,7 +6,7 @@
     "author": "z4b333",
     "description": "Move the whole stack from the left peg to the right one, one disc at a time, never a bigger disc on a smaller one. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/tower-of-hanoi.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/tower-of-hanoi.elf"
   },
   {
     "id": "tic-tac-toe",
@@ -15,7 +15,7 @@
     "author": "Srijith",
     "description": "Three in a row, against a friend or the computer on Easy or Hard. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/tic-tac-toe.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/tic-tac-toe.elf"
   },
   {
     "id": "lights-out",
@@ -24,7 +24,7 @@
     "author": "Srijith",
     "description": "Press a light to flip it and its neighbors, and turn every light off. From PocketPlay by Srijith, with puzzles from Omer Faruk Inel's touch-licorice-apps, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/lights-out.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/lights-out.elf"
   },
   {
     "id": "memory",
@@ -33,7 +33,7 @@
     "author": "z4b333",
     "description": "Turn over two cards at a time and find every pair, on a 3 x 4, 4 x 4 or 5 x 5 grid. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/memory.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/memory.elf"
   },
   {
     "id": "codebreaker",
@@ -42,7 +42,7 @@
     "author": "z4b333",
     "description": "Find the hidden row of symbols in ten tries, with a peg for each one in the right place. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/codebreaker.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/codebreaker.elf"
   },
   {
     "id": "higher-or-lower",
@@ -51,7 +51,7 @@
     "author": "z4b333",
     "description": "Guess whether the next card is higher or lower, and keep the streak going. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/higher-or-lower.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/higher-or-lower.elf"
   },
   {
     "id": "blackjack",
@@ -60,7 +60,7 @@
     "author": "z4b333",
     "description": "Play 21 against the dealer with 100 chips: hit, stand or double. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/blackjack.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/blackjack.elf"
   },
   {
     "id": "bingo-caller",
@@ -69,7 +69,7 @@
     "author": "Srijith",
     "description": "Calls bingo numbers for 30, 75, 80 or 90-ball games, and shows the board of numbers called. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/bingo-caller.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/bingo-caller.elf"
   },
   {
     "id": "one-clue",
@@ -78,7 +78,7 @@
     "author": "Srijith",
     "description": "Word cards for a cooperative party game: everyone writes a one-word clue for the chosen word. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/one-clue.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/one-clue.elf"
   },
   {
     "id": "book-of-answers",
@@ -87,7 +87,7 @@
     "author": "limengdu",
     "description": "Think of a question and ask the book for an answer, or the crystal ball for a yes or no. From reTerminal_Sticky_Bunny by limengdu, MIT license, with answers from DBinK's The-Book-of-Answers-Interpreter, Apache License 2.0.",
     "repository": "https://github.com/limengdu/reTerminal_Sticky_Bunny",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/book-of-answers.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/book-of-answers.elf"
   },
   {
     "id": "coin-flip",
@@ -96,7 +96,7 @@
     "author": "z4b333",
     "description": "Flip one, five or ten coins and keep a tally of heads and tails. After the Coin tool in sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/coin-flip.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/coin-flip.elf"
   },
   {
     "id": "decision-picker",
@@ -105,7 +105,7 @@
     "author": "z4b333",
     "description": "Type up to 50 choices and let it pick one at random. After the Decision Picker tool in sticky-toybox by z4b333, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/z4b333/sticky-toybox",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/decision-picker.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/decision-picker.elf"
   },
   {
     "id": "geometry-tutor",
@@ -114,7 +114,7 @@
     "author": "The Sticky OS contributors",
     "description": "21 lessons of 7th-grade geometry, from quadrilaterals to similarity and the Pythagorean theorem, with theory, worked examples and generated practice exercises. Tutor7 from Sticky OS, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/Sticky-OS/sticky-os",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/geometry-tutor.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/geometry-tutor.elf"
   },
   {
     "id": "nonogram",
@@ -123,7 +123,7 @@
     "author": "Srijith",
     "description": "Fill the cells so every row and column matches its clue, and reveal the picture. 600 puzzles in four sizes. From PocketPlay by Srijith, with puzzles from Omer Faruk Inel's touch-licorice-apps, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/jsrijith/pocketplay",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/nonogram.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/nonogram.elf"
   },
   {
     "id": "dice-roller",
@@ -132,7 +132,7 @@
     "author": "Srijith",
     "description": "Roll one or two six-sided dice for any board game, with their total and a count of the rolls. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/dice-roller.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/dice-roller.elf"
   },
   {
     "id": "think-alike",
@@ -141,7 +141,7 @@
     "author": "Srijith",
     "description": "A party game where everyone answers the same question in secret and scores by giving the most common answer. Comes with 200 questions, or put your own in /apps/think-alike/questions.txt, one per line. From PocketPlay by Srijith, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/jsrijith/pocketplay",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/think-alike.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/think-alike.elf"
   },
   {
     "id": "random",
@@ -150,6 +150,6 @@
     "author": "z4b333",
     "description": "Draw a number from a range you choose, with presets and an option for no repeats, or deal cards from a shuffled 52-card deck. After the Random tool in sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
-    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/random.elf"
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/random.elf"
   }
 ]

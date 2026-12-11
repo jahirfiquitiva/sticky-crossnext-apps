@@ -1,5 +1,5 @@
 # Builds every app on each push and pull request. A version tag (v1.2.0) also attaches the apps to
-# that tag's release, which the catalog links through releases/latest/download/<app>.elf.
+# that tag's release, and publishes them to the downloads branch, which the catalog links.
 name: Build apps
 
 on:
@@ -46,3 +46,21 @@ jobs:
           gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 \
             || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
           gh release upload "$GITHUB_REF_NAME" dist/*.elf dist/*.txt --clobber
+
+      # The catalog downloads each app from this branch on raw.githubusercontent.com, in one request.
+      # A releases/latest/download link takes two redirects, and each one costs the Sticky a TLS
+      # handshake of a few seconds before the download starts.
+      - name: Publish the apps to the downloads branch
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir publish
+          cp dist/*.elf dist/*.txt publish/
+          cd publish
+          git init -q -b downloads
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Apps from $GITHUB_REF_NAME"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" downloads

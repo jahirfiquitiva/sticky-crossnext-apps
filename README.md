@@ -60,7 +60,7 @@ Building needs the Xtensa compiler that PlatformIO installs with the ESP32 platf
 ./scripts/build.sh
 ```
 
-Each app in `apps/` becomes `dist/<app>.elf`. Those files go in a GitHub release, which is where the catalog downloads them from. GitHub Actions builds every app on each push, and pushing a version tag such as `v1.1.0` attaches them to that tag's release.
+Each app in `apps/` becomes `dist/<app>.elf`. GitHub Actions builds every app on each push, and pushing a version tag such as `v1.1.0` attaches them to that tag's release and publishes them to the `downloads` branch. The catalog downloads them from that branch, because a release link redirects twice and each redirect makes the Sticky wait for another secure connection.
 
 ## Writing an app
 
