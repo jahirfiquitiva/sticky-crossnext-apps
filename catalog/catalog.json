@@ -151,5 +151,32 @@
     "description": "Draw a number from a range you choose, with presets and an option for no repeats, or deal cards from a shuffled 52-card deck. After the Random tool in sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
     "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/random.elf"
+  },
+  {
+    "id": "timer",
+    "title": "Timer",
+    "version": "1.0.0",
+    "author": "z4b333",
+    "description": "Count down from a preset or a time you type, with a beep on the last 3 seconds and an alarm at the end, or time something with a stopwatch and laps. The Sticky stays awake while it runs. After the Timer tool in sticky-toybox by z4b333, MIT license. Needs the latest Sticky CrossNext firmware.",
+    "repository": "https://github.com/z4b333/sticky-toybox",
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/timer.elf"
+  },
+  {
+    "id": "handwriting-pad",
+    "title": "Handwriting Pad",
+    "version": "1.0.0",
+    "author": "limengdu",
+    "description": "Write or sketch with your finger on 20 pages, with round, calligraphy, pencil and brush pens in four sizes, ink, two grays and an eraser, and undo. From reterminal_sticky_handwriting_pad by limengdu, MIT license. Needs the latest Sticky CrossNext firmware.",
+    "repository": "https://github.com/limengdu/reterminal_sticky_handwriting_pad",
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/handwriting-pad.elf"
+  },
+  {
+    "id": "boring-feed",
+    "title": "Boring Feed",
+    "version": "1.0.0",
+    "author": "Jahir Fiquitiva",
+    "description": "An endless feed to wear out the habit of swiping. Every post is a Game of Life board at a random generation, with a caption that says nothing interesting and a count of your swipes. Needs the latest Sticky CrossNext firmware.",
+    "repository": "https://github.com/jahirfiquitiva/sticky-crossnext-apps",
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/boring-feed.elf"
   }
 ]

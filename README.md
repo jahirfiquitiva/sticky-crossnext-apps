@@ -4,7 +4,7 @@ Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext),
 
 ## These apps are not mine
 
-I did not make these apps and I don't own them. Each one was made by the person credited below, in their own repository and under their own license. This repository only adapts them to the Sticky CrossNext app interface, so they can be downloaded instead of built into the firmware. The code written here, such as each app's screen, the kit and the scripts, is under the MIT license in [LICENSE](LICENSE), and each app's original code keeps its creator's license.
+Except for Boring Feed, which was made here, I did not make these apps and I don't own them. Each one was made by the person credited below, in their own repository and under their own license. This repository only adapts them to the Sticky CrossNext app interface, so they can be downloaded instead of built into the firmware. The code written here, such as each app's screen, the kit and the scripts, is under the MIT license in [LICENSE](LICENSE), and each app's original code keeps its creator's license.
 
 Where possible, an app includes its creator's code unchanged from their repository, and only the screen code that connects it to the firmware is written here. If you made one of these apps and would like it changed or removed, please open an issue.
 
@@ -13,11 +13,13 @@ Where possible, an app includes its creator's code unchanged from their reposito
 | Bingo Caller | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |
 | Blackjack | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Book of Answers | [limengdu](https://github.com/limengdu), with answers from [DBinK](https://github.com/DBinK) | [reTerminal_Sticky_Bunny](https://github.com/limengdu/reTerminal_Sticky_Bunny), [The-Book-of-Answers-Interpreter](https://github.com/DBinK/The-Book-of-Answers-Interpreter) | MIT, answers under Apache 2.0 |
+| Boring Feed | [Jahir Fiquitiva](https://github.com/jahirfiquitiva) | [sticky-crossnext-apps](https://github.com/jahirfiquitiva/sticky-crossnext-apps) | MIT |
 | Coin Flip | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Codebreaker | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Decision Picker | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Dice Roller | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |
 | Geometry Tutor | [The Sticky OS contributors](https://github.com/Sticky-OS) | [sticky-os](https://github.com/Sticky-OS/sticky-os) | MIT |
+| Handwriting Pad | [limengdu](https://github.com/limengdu) | [reterminal_sticky_handwriting_pad](https://github.com/limengdu/reterminal_sticky_handwriting_pad) | MIT |
 | Higher or Lower | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Lights Out | [Srijith](https://github.com/jsrijith), with puzzles from [Omer Faruk Inel](https://github.com/omer-faruq-xteink) | [PocketPlay](https://github.com/jsrijith/pocketplay), [touch-licorice-apps](https://github.com/omer-faruq-xteink/touch-licorice-apps) | MIT |
 | Memory | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
@@ -26,6 +28,7 @@ Where possible, an app includes its creator's code unchanged from their reposito
 | Random | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Think Alike | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |
 | Tic-Tac-Toe | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |
+| Timer | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 | Tower of Hanoi | [z4b333](https://github.com/z4b333) | [sticky-toybox](https://github.com/z4b333/sticky-toybox) | MIT |
 
 If you enjoy an app, please star its original repository, since that is where the work was done.
