@@ -103,3 +103,133 @@ const char* colorLabel() {
   }
 }
 
+void build() {
+  host->header("HANDWRITING PAD");
+  const StickyRect content = host->content();
+  if (!canvas) {
+    host->paragraph(content, "Not enough memory to open the pad.", STICKY_FONT_BODY, STICKY_ALIGN_CENTER, 3);
+    return;
+  }
+  const int small = 56;
+  char label[24];
+  host->button(rect(content.x, content.y, small, kBar), "<", kPrevious, 0, false);
+  *put(put(put(label, page + 1), " / "), kPages) = '\0';
+  host->text(rect(content.x + small, content.y, 120, kBar), label, STICKY_FONT_BODY, STICKY_ALIGN_CENTER);
+  host->button(rect(content.x + small + 120, content.y, small, kBar), ">", kNext, 0, false);
+  if (canUndo)
+    host->button(rect(content.x + content.w - 120, content.y, 120, kBar), undone ? "REDO" : "UNDO", kUndo, 0, false);
+
+  drawCanvas();
+  host->frame(area);
+
+  const int y = area.y + area.h + kGap;
+  const int quarter = (content.w - 3 * kGap) / 4;
+  *put(put(label, "SIZE "), pen.size + 1) = '\0';
+  host->button(rect(content.x, y, quarter, kBar), pen_style_label(pen.style), kStyle, 0, false);
+  host->button(rect(content.x + quarter + kGap, y, quarter, kBar), label, kSize, 0, false);
+  host->button(rect(content.x + 2 * (quarter + kGap), y, quarter, kBar), colorLabel(), kColor, 0, false);
+  host->button(rect(content.x + 3 * (quarter + kGap), y, quarter, kBar), clearArmed ? "SURE?" : "CLEAR", kClear, 0,
+               clearArmed);
+}
+
+void action(const int id, int, bool) {
+  if (!canvas) return;
+  if (id != kClear) clearArmed = false;
+  switch (id) {
+    case kPrevious:
+      loadPage(page - 1);
+      break;
+    case kNext:
+      loadPage(page + 1);
+      break;
+    case kUndo: {
+      for (size_t i = 0; i < pixelBytes; ++i) {
+        const uint8_t byte = pixels[i];
+        pixels[i] = undoPixels[i];
+        undoPixels[i] = byte;
+      }
+      undone = !undone;
+      changed = true;
+      break;
+    }
+    case kStyle:
+      pen.style = static_cast<PenStyle>((static_cast<int>(pen.style) + 1) % kPenStyleCount);
+      break;
+    case kSize:
+      pen.size = static_cast<uint8_t>((pen.size + 1) % kPenSizeCount);
+      break;
+    case kColor:
+      pen.color = static_cast<GrayLevel>((static_cast<int>(pen.color) + 1) % kPenColorCount);
+      break;
+    case kClear:
+      // A second tap clears, so one stray tap does not wipe the page.
+      if (!clearArmed) {
+        clearArmed = true;
+        break;
+      }
+      clearArmed = false;
+      std::memcpy(undoPixels, pixels, pixelBytes);
+      canUndo = true;
+      undone = false;
+      canvas->clear(GrayLevel::White);
+      changed = true;
+      break;
+    default:
+      return;
+  }
+  host->refresh();
+}
+
+void touch(const int phase, const int16_t x, const int16_t y) {
+  if (!canvas) return;
+  const int cx = x - area.x, cy = y - area.y;
+  if (phase == STICKY_TOUCH_DOWN) {
+    if (cx < 0 || cy < 0 || cx >= area.w || cy >= area.h) return;
+    std::memcpy(undoPixels, pixels, pixelBytes);
+    canUndo = true;
+    undone = clearArmed = false;
+    drawing = true;
+    stroke.begin(*canvas, pen, BrushClip{0, 0, area.w, area.h}, cx, cy, host->millis());
+  } else if (drawing && phase == STICKY_TOUCH_MOVE) {
+    stroke.extend(cx, cy, host->millis());
+  } else if (drawing && phase == STICKY_TOUCH_UP) {
+    drawing = false;
+  } else {
+    return;
+  }
+  changed = true;
+  host->refresh();
+}
+
+// The side buttons turn the page.
+void nav(const int amount) { action(amount > 0 ? kNext : kPrevious, 0, false); }
+
+void stop() {
+  if (canvas) savePage();
+  std::free(pixels);
+  std::free(undoPixels);
+  std::free(ink);
+  canvas = nullptr;
+}
+
+const StickyApp kApp = {
+    3,
+    "handwriting-pad",
+    "Handwriting Pad",
+    STICKY_APP_VERSION("1.0.0"),
+    start,
+    build,
+    action,
+    nav,
+    nullptr,
+    nullptr,
+    stop,
+    nullptr,
+    touch,
+};
+
+}  // namespace
+
+extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
+
+STICKY_APP_TYPE("app");
