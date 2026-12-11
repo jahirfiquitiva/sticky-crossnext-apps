@@ -33,10 +33,13 @@ extern "C" {
 // Use it once at file scope to choose the shelf folder: STICKY_APP_TYPE("game") lists the app
 // under Games and STICKY_APP_TYPE("app") under Apps. The firmware moves the file to /games or /apps
 // to match, and leaves an app without it in the folder it was copied to. We export the text so
-// the linker keeps it.
+// the linker keeps it. It is aligned to 4 bytes so the app's read-only data starts on a word,
+// because firmware before 2.1.0-sticky.3 crashes reading a string in the 3 bytes after an
+// unaligned end of the code.
 #define STICKY_APP_TYPE_MARKER "@sticky-app-type:"
-#define STICKY_APP_TYPE(type) \
-  extern "C" __attribute__((visibility("default"), used)) const char sticky_app_type[] = STICKY_APP_TYPE_MARKER type
+#define STICKY_APP_TYPE(type)                                                                        \
+  extern "C" __attribute__((visibility("default"), used, aligned(4))) const char sticky_app_type[] = \
+      STICKY_APP_TYPE_MARKER type
 
 // Optional, once at file scope, to name the app on the shelf: STICKY_APP_TITLE("Tower of Hanoi"),
 // up to 32 characters. Without it, the shelf names the app after its file, so tower-of-hanoi.elf
