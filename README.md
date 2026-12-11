@@ -4,7 +4,7 @@ Apps for [Sticky CrossNext](https://github.com/jahirfiquitiva/sticky-crossnext),
 
 ## These apps are not mine
 
-I did not make these apps and I don't own them. Each one was made by the person credited below, in their own repository and under their own license. This repository only adapts them to the Sticky CrossNext app interface, so they can be downloaded instead of built into the firmware.
+I did not make these apps and I don't own them. Each one was made by the person credited below, in their own repository and under their own license. This repository only adapts them to the Sticky CrossNext app interface, so they can be downloaded instead of built into the firmware. The code written here, such as each app's screen, the kit and the scripts, is under the MIT license in [LICENSE](LICENSE), and each app's original code keeps its creator's license.
 
 Where possible, an app includes its creator's code unchanged from their repository, and only the screen code that connects it to the firmware is written here. If you made one of these apps and would like it changed or removed, please open an issue.
 
