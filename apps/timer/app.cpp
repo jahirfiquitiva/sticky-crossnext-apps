@@ -117,3 +117,173 @@ void buildCountdown(const StickyRect content, int y) {
   host->button(rect(content.x + half + kGap, bottom, half, kRow), "RESET", kReset, 0, false);
 }
 
+void buildStopwatch(const StickyRect content, int y) {
+  char line[32];
+  for (int i = 0; i < lapCount; ++i, y += 40) {
+    const uint32_t lap = laps[i] - (i + 1 < lapCount ? laps[i + 1] : 0);
+    char* end = put(put(line, "Lap "), lapCount - i);
+    end = clockText(put(end, "   "), lap, false);
+    *clockText(put(end, "   total "), laps[i], false) = '\0';
+    host->text(rect(content.x, y, content.w, 40), line, STICKY_FONT_BODY, STICKY_ALIGN_CENTER);
+  }
+  const int bottom = content.y + content.h - kRow;
+  const int third = (content.w - 2 * kGap) / 3;
+  host->button(rect(content.x, bottom, third, kRow), timing ? "PAUSE" : "START", kStartPause, 0, true);
+  host->button(rect(content.x + third + kGap, bottom, third, kRow), "LAP", kLap, 0, false);
+  host->button(rect(content.x + 2 * (third + kGap), bottom, third, kRow), "RESET", kReset, 0, false);
+}
+
+void build() {
+  host->header(stopwatch ? "STOPWATCH" : "TIMER");
+  const StickyRect content = host->content();
+  const int half = (content.w - kGap) / 2;
+  host->button(rect(content.x, content.y, half, kRow), "COUNTDOWN", kMode, 0, !stopwatch);
+  host->button(rect(content.x + half + kGap, content.y, half, kRow), "STOPWATCH", kMode, 1, stopwatch);
+  int y = content.y + kRow + kGap;
+
+  const uint32_t now = host->millis();
+  const StickyRect face = rect(content.x, y, content.w, 180);
+  if (finished) {
+    host->frame(face);
+    host->text(face, "Time is up", STICKY_FONT_TITLE, STICKY_ALIGN_CENTER);
+  } else {
+    char text[12];
+    *(stopwatch ? clockText(text, elapsed(now), false) : clockText(text, remaining(now), true)) = '\0';
+    kit::segments(host, face, text);
+  }
+  if (!stopwatch && !counting && !finished) host->hit(face, kSetTime, 0);
+  y += face.h + kGap;
+  if (stopwatch)
+    buildStopwatch(content, y);
+  else
+    buildCountdown(content, y);
+}
+
+void action(const int id, const int value, bool) {
+  const uint32_t now = host->millis();
+  switch (id) {
+    case kMode:
+      stopwatch = value == 1;
+      break;
+    case kSetTime: {
+      char initial[12];
+      *clockText(initial, static_cast<uint32_t>(setSeconds) * 1000, false) = '\0';
+      host->ask_text("Minutes, or minutes:seconds", initial, 5, kSetTime);
+      return;
+    }
+    case kPreset:
+      if (counting) return;
+      setTime(value * 60);
+      break;
+    case kStartPause:
+      if (stopwatch) {
+        if (timing) elapsedMs += now - startedAt;
+        startedAt = now;
+        timing = !timing;
+      } else if (counting) {
+        remainingMs = remaining(now);
+        counting = false;
+      } else if (remainingMs > 0) {
+        endsAt = now + remainingMs;
+        counting = true;
+      }
+      break;
+    case kReset:
+      if (stopwatch) {
+        timing = false;
+        elapsedMs = 0;
+        lapCount = 0;
+      } else {
+        resetCountdown();
+      }
+      break;
+    case kLap:
+      if (!timing) return;
+      for (int i = kMaxLaps - 1; i > 0; --i) laps[i] = laps[i - 1];
+      laps[0] = elapsed(now);
+      if (lapCount < kMaxLaps) ++lapCount;
+      break;
+    case kDismiss:
+      resetCountdown();
+      break;
+    default:
+      return;
+  }
+  shownSecond = -1;
+  stayAwake();
+  host->refresh();
+}
+
+void textEntered(int, const char* text) {
+  int minutes = 0, seconds = 0, digits = 0;
+  bool colon = false;
+  for (const char* c = text; *c; ++c) {
+    if (*c == ':' && !colon) {
+      colon = true;
+    } else if (*c >= '0' && *c <= '9' && ++digits <= 4) {
+      int& part = colon ? seconds : minutes;
+      part = part * 10 + (*c - '0');
+    } else {
+      return;
+    }
+  }
+  const int total = minutes * 60 + seconds;
+  if (digits == 0 || seconds > 59 || total < kMinSeconds || total > kMaxSeconds) return;
+  setTime(total);
+  host->refresh();
+}
+
+void tick(const uint32_t now) {
+  if (finished) {
+    if (now - finishedAt >= kAlarmForMs) {
+      host->keep_awake(false);
+    } else if (now - alarmedAt >= kAlarmEveryMs) {
+      alarmedAt = now;
+      host->sound(STICKY_SOUND_ALARM);
+    }
+    return;
+  }
+  if (!counting && !timing) return;
+  if (counting) {
+    const uint32_t left = remaining(now);
+    const int seconds = static_cast<int>((left + 999) / 1000);
+    if (left > 0 && seconds <= 3 && seconds != warned) {
+      warned = seconds;
+      host->sound(STICKY_SOUND_CLICK);
+    }
+    if (left == 0) {
+      counting = false;
+      finished = true;
+      finishedAt = alarmedAt = now;
+      host->sound(STICKY_SOUND_ALARM);
+      host->refresh();
+      return;
+    }
+  }
+  // Every second for the last or first minute, and every 10 seconds otherwise, so the screen does
+  // not refresh every second for a long timer. Toybox does the same.
+  const uint32_t ms = counting ? remaining(now) : elapsed(now);
+  const int second = static_cast<int>(counting ? (ms + 999) / 1000 : ms / 1000);
+  if (second == shownSecond || (second > 60 && second % 10 != 0)) return;
+  shownSecond = second;
+  host->refresh();
+}
+
+bool back() {
+  if (!finished) return false;
+  action(kDismiss, 0, false);
+  return true;
+}
+
+// The side buttons start and pause.
+void nav(int) { action(finished ? kDismiss : kStartPause, 0, false); }
+
+const StickyApp kApp = {
+    3, "timer", "Timer", STICKY_APP_VERSION("1.0.0"), start, build, action, nav, tick, back, nullptr, textEntered,
+};
+
+}  // namespace
+
+extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
+
+STICKY_APP_TYPE("app");
