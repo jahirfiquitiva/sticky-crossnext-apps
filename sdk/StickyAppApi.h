@@ -23,7 +23,7 @@
 extern "C" {
 #endif
 
-#define STICKY_APP_API_VERSION 2
+#define STICKY_APP_API_VERSION 3
 
 // Use it for StickyApp.version: STICKY_APP_VERSION("1.0.0"). The version is stored after a marker,
 // so the apps catalog can read it from the file without loading the app.
@@ -51,6 +51,7 @@ typedef struct StickyRect {
 
 enum StickyFont { STICKY_FONT_SMALL = 0, STICKY_FONT_BODY = 1, STICKY_FONT_TITLE = 2 };
 enum StickyAlign { STICKY_ALIGN_LEFT = 0, STICKY_ALIGN_CENTER = 1, STICKY_ALIGN_RIGHT = 2 };
+enum StickySound { STICKY_SOUND_CLICK = 0, STICKY_SOUND_ALARM = 1 };
 
 typedef struct StickyHost {
   uint32_t api_version;
@@ -88,6 +89,14 @@ typedef struct StickyHost {
   // Opens the keyboard. What was typed comes back through StickyApp.text_entered with this
   // action, unless the user leaves the keyboard with Back.
   void (*ask_text)(const char* title, const char* initial, uint32_t max_length, int action);
+
+  // Added in version 3.
+  // While on, the Sticky does not go to sleep by itself, such as while a timer runs. It turns off
+  // when the app closes.
+  void (*keep_awake)(bool on);
+  // A click plays at the Key Sound volume. An alarm plays even when key sounds are off, and
+  // neither plays during quiet hours.
+  void (*sound)(int sound);
 } StickyHost;
 
 typedef struct StickyApp {

@@ -63,7 +63,7 @@ Each app in `apps/` becomes `dist/<app>.elf`. Those files go in a GitHub release
 
 ## Writing an app
 
-An app includes `sdk/StickyAppApi.h` and exports `sticky_app()`, which returns its `StickyApp`. The header documents every call. The apps here set `api_version` to the oldest interface version that has every call they use, so they also run on firmware that has not been updated: 1 unless they need `paragraph` or `ask_text`, which came in version 2. It is a copy of `src/sticky_apps/StickyAppApi.h` in the firmware, so the two need to change together.
+An app includes `sdk/StickyAppApi.h` and exports `sticky_app()`, which returns its `StickyApp`. The header documents every call. The apps here set `api_version` to the oldest interface version that has every call they use, so they also run on firmware that has not been updated: 1 unless they need `paragraph` or `ask_text`, which came in version 2, or `keep_awake` and `sound`, which came in version 3. It is a copy of `src/sticky_apps/StickyAppApi.h` in the firmware, so the two need to change together.
 
 Set the app's version with `STICKY_APP_VERSION("1.0.0")`, and use the same version in `catalog/catalog.json`. The App Store reads the version from each downloaded file, so it can show when an app has an update.
 
