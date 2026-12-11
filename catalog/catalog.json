@@ -20,7 +20,7 @@
   {
     "id": "lights-out",
     "title": "Lights Out",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Srijith",
     "description": "Press a light to flip it and its neighbors, and turn every light off. From PocketPlay by Srijith, with puzzles from Omer Faruk Inel's touch-licorice-apps, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
@@ -38,7 +38,7 @@
   {
     "id": "codebreaker",
     "title": "Codebreaker",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "z4b333",
     "description": "Find the hidden row of symbols in ten tries, with a peg for each one in the right place. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
@@ -47,7 +47,7 @@
   {
     "id": "higher-or-lower",
     "title": "Higher or Lower",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "z4b333",
     "description": "Guess whether the next card is higher or lower, and keep the streak going. From sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
@@ -65,7 +65,7 @@
   {
     "id": "bingo-caller",
     "title": "Bingo Caller",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Srijith",
     "description": "Calls bingo numbers for 30, 75, 80 or 90-ball games, and shows the board of numbers called. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
@@ -74,7 +74,7 @@
   {
     "id": "one-clue",
     "title": "One Clue",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Srijith",
     "description": "Word cards for a cooperative party game: everyone writes a one-word clue for the chosen word. From PocketPlay by Srijith, MIT license.",
     "repository": "https://github.com/jsrijith/pocketplay",
@@ -83,7 +83,7 @@
   {
     "id": "book-of-answers",
     "title": "Book of Answers",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "limengdu",
     "description": "Think of a question and ask the book for an answer, or the crystal ball for a yes or no. From reTerminal_Sticky_Bunny by limengdu, MIT license, with answers from DBinK's The-Book-of-Answers-Interpreter, Apache License 2.0.",
     "repository": "https://github.com/limengdu/reTerminal_Sticky_Bunny",
@@ -92,7 +92,7 @@
   {
     "id": "coin-flip",
     "title": "Coin Flip",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "z4b333",
     "description": "Flip one, five or ten coins and keep a tally of heads and tails. After the Coin tool in sticky-toybox by z4b333, MIT license.",
     "repository": "https://github.com/z4b333/sticky-toybox",
@@ -101,7 +101,7 @@
   {
     "id": "decision-picker",
     "title": "Decision Picker",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "z4b333",
     "description": "Type up to 50 choices and let it pick one at random. After the Decision Picker tool in sticky-toybox by z4b333, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/z4b333/sticky-toybox",
@@ -110,7 +110,7 @@
   {
     "id": "geometry-tutor",
     "title": "Geometry Tutor",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "The Sticky OS contributors",
     "description": "21 lessons of 7th-grade geometry, from quadrilaterals to similarity and the Pythagorean theorem, with theory, worked examples and generated practice exercises. Tutor7 from Sticky OS, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/Sticky-OS/sticky-os",
@@ -119,7 +119,7 @@
   {
     "id": "nonogram",
     "title": "Nonogram",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Srijith",
     "description": "Fill the cells so every row and column matches its clue, and reveal the picture. 600 puzzles in four sizes. From PocketPlay by Srijith, with puzzles from Omer Faruk Inel's touch-licorice-apps, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/jsrijith/pocketplay",
@@ -137,7 +137,7 @@
   {
     "id": "think-alike",
     "title": "Think Alike",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Srijith",
     "description": "A party game where everyone answers the same question in secret and scores by giving the most common answer. Comes with 200 questions, or put your own in /apps/think-alike/questions.txt, one per line. From PocketPlay by Srijith, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/jsrijith/pocketplay",

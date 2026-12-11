@@ -116,7 +116,7 @@ void action(const int id, const int value, bool) {
 void stop() { save(); }
 
 const StickyApp kApp = {
-    1, "lights-out", "Lights Out", STICKY_APP_VERSION("1.0.0"), start, build, action, nullptr,
+    1, "lights-out", "Lights Out", STICKY_APP_VERSION("1.0.1"), start, build, action, nullptr,
     nullptr, nullptr, stop,
 };
 

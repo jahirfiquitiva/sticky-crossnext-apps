@@ -300,7 +300,7 @@ void nav(const int amount) {
 }
 
 const StickyApp kApp = {
-    2, "geometry-tutor", "Geometry Tutor", STICKY_APP_VERSION("1.0.0"), start, build, action,
+    2, "geometry-tutor", "Geometry Tutor", STICKY_APP_VERSION("1.0.1"), start, build, action,
     nav, nullptr, back, nullptr, nullptr,
 };
 

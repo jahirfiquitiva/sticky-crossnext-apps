@@ -121,7 +121,7 @@ void nav(int) { action(kCall, 0, false); }
 void stop() { save(); }
 
 const StickyApp kApp = {
-    1, "bingo-caller", "Bingo Caller", STICKY_APP_VERSION("1.0.0"), start, build, action, nav,
+    1, "bingo-caller", "Bingo Caller", STICKY_APP_VERSION("1.0.1"), start, build, action, nav,
     nullptr, nullptr, stop,
 };
 

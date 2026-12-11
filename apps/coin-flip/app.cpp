@@ -114,7 +114,7 @@ void action(const int id, const int value, bool) {
 void nav(int) { action(kFlip, 1, false); }
 
 const StickyApp kApp = {
-    1, "coin-flip", "Coin Flip", STICKY_APP_VERSION("1.0.0"), start, build, action, nav, nullptr, nullptr, nullptr,
+    1, "coin-flip", "Coin Flip", STICKY_APP_VERSION("1.0.1"), start, build, action, nav, nullptr, nullptr, nullptr,
 };
 
 }  // namespace

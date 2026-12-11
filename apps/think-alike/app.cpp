@@ -145,7 +145,7 @@ const StickyApp kApp = {
     2,
     "think-alike",
     "Think Alike",
-    STICKY_APP_VERSION("1.0.0"),
+    STICKY_APP_VERSION("1.0.1"),
     start,
     build,
     action,

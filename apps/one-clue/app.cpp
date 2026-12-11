@@ -80,7 +80,7 @@ void nav(int) { action(kNext, 0, false); }
 void stop() { save(); }
 
 const StickyApp kApp = {
-    1, "one-clue", "One Clue", STICKY_APP_VERSION("1.0.0"), start, build, action, nav, nullptr,
+    1, "one-clue", "One Clue", STICKY_APP_VERSION("1.0.1"), start, build, action, nav, nullptr,
     nullptr, stop,
 };
 
