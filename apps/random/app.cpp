@@ -146,3 +146,120 @@ void buildNumbers(const StickyRect content, int y) {
   host->button(rect(content.x, bottom + kGap, content.w, kRow), "DRAW", kDrawNumber, 0, true);
 }
 
+void buildCards(const StickyRect content, const int y) {
+  const int bottom = content.y + content.h - kRow;
+  const int cardH = (bottom - y) * 3 / 5, cardW = cardH * 5 / 7;
+  const StickyRect area = rect(content.x + (content.w - cardW) / 2, y, cardW, cardH);
+  if (dealt == 0) {
+    host->frame(area);
+    host->text(area, "?", STICKY_FONT_TITLE, STICKY_ALIGN_CENTER);
+  } else {
+    kit::card(host, area, deck[dealt - 1]);
+  }
+  if (dealt < 52) host->hit(area, kDrawCard, 0);
+
+  char line[32];
+  const int infoY = area.y + area.h + kGap;
+  const int half = content.w / 2;
+  *put(put(line, "Cards left: "), 52 - dealt) = '\0';
+  host->text(rect(content.x, infoY, half, 40), line, STICKY_FONT_BODY, STICKY_ALIGN_LEFT);
+  // The last five cards out, smallest on the right, drawn as cards so their
+  // suits read.
+  if (dealt > 1) {
+    host->text(rect(content.x + half, infoY, half, 40), "Before that", STICKY_FONT_BODY, STICKY_ALIGN_LEFT);
+    const int smallW = 52, smallH = 72;
+    int x = content.x + half;
+    for (int i = dealt - 2; i >= 0 && i > dealt - 7; --i, x += smallW + 4)
+      if (x + smallW <= content.x + content.w) kit::card(host, rect(x, infoY + 44, smallW, smallH), deck[i]);
+  }
+  const int buttonW = (content.w - kGap) / 2;
+  host->button(rect(content.x, bottom, buttonW, kRow), dealt < 52 ? "DRAW" : "DECK EMPTY", kDrawCard, 0, dealt < 52);
+  host->button(rect(content.x + buttonW + kGap, bottom, buttonW, kRow), "SHUFFLE", kShuffle, 0, false);
+}
+
+void build() {
+  host->header("RANDOM");
+  const StickyRect content = host->content();
+  const int half = (content.w - kGap) / 2;
+  host->button(rect(content.x, content.y, half, kRow), "NUMBER", kMode, 0, !cardMode);
+  host->button(rect(content.x + half + kGap, content.y, half, kRow), "CARD", kMode, 1, cardMode);
+  const int y = content.y + kRow + kGap;
+  if (cardMode)
+    buildCards(content, y);
+  else
+    buildNumbers(content, y);
+}
+
+void action(const int id, const int number, bool) {
+  notice = nullptr;
+  switch (id) {
+    case kMode:
+      cardMode = number == 1;
+      break;
+    case kFrom:
+    case kTo: {
+      char initial[8];
+      *put(initial, id == kFrom ? settings.min : settings.max) = '\0';
+      host->ask_text(id == kFrom ? "From" : "To", initial, 4, id);
+      return;
+    }
+    case kPreset:
+      settings.min = 1;
+      settings.max = static_cast<int16_t>(number);
+      save();
+      resetDraws();
+      break;
+    case kUnique:
+      settings.unique = !settings.unique;
+      save();
+      resetDraws();
+      break;
+    case kDrawNumber:
+      drawNumber();
+      break;
+    case kDrawCard:
+      if (dealt < 52) ++dealt;
+      break;
+    case kShuffle:
+      shuffle();
+      break;
+    default:
+      return;
+  }
+  host->refresh();
+}
+
+void textEntered(const int id, const char* text) {
+  int number = 0, count = 0;
+  for (; text[count]; ++count) {
+    if (text[count] < '0' || text[count] > '9' || count >= 4) {
+      notice = "Type a whole number from 0 to 9999";
+      host->refresh();
+      return;
+    }
+    number = number * 10 + (text[count] - '0');
+  }
+  if (count == 0) return;
+  if (id == kFrom ? number >= settings.max : number <= settings.min) {
+    notice = id == kFrom ? "From has to be below To" : "To has to be above From";
+  } else {
+    (id == kFrom ? settings.min : settings.max) = static_cast<int16_t>(number);
+    save();
+    resetDraws();
+  }
+  host->refresh();
+}
+
+// The side buttons draw a number or a card.
+void nav(int) { action(cardMode ? kDrawCard : kDrawNumber, 0, false); }
+
+const StickyApp kApp = {
+    2,       "random", "Random",    STICKY_APP_VERSION("1.0.0"), start, build, action, nav, nullptr,
+    nullptr, nullptr,  textEntered,
+};
+
+}  // namespace
+
+extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
+
+STICKY_APP_TYPE("app");

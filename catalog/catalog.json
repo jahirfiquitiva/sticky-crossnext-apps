@@ -142,5 +142,14 @@
     "description": "A party game where everyone answers the same question in secret and scores by giving the most common answer. Comes with 200 questions, or put your own in /apps/think-alike/questions.txt, one per line. From PocketPlay by Srijith, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/jsrijith/pocketplay",
     "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/think-alike.elf"
+  },
+  {
+    "id": "random",
+    "title": "Random",
+    "version": "1.0.0",
+    "author": "z4b333",
+    "description": "Draw a number from a range you choose, with presets and an option for no repeats, or deal cards from a shuffled 52-card deck. After the Random tool in sticky-toybox by z4b333, MIT license.",
+    "repository": "https://github.com/z4b333/sticky-toybox",
+    "url": "https://github.com/jahirfiquitiva/sticky-crossnext-apps/releases/latest/download/random.elf"
   }
 ]
