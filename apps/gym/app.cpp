@@ -318,3 +318,141 @@ void buildSection(const StickyRect content) {
   }
   buildRestBar(content);
 }
+
+void buildItem(const StickyRect content) {
+  const Item& current = sections[section].items[item];
+  host->header(sections[section].title);
+  int y = content.y;
+  if (bigLoaded) {
+    host->bitmap(rect(content.x + (content.w - kBig) / 2, y, kBig, kBig), big);
+    y += kBig + kGap;
+  }
+  host->paragraph(rect(content.x, y, content.w, 80), current.name, STICKY_FONT_TITLE, STICKY_ALIGN_CENTER, 2);
+  y += 80;
+  host->text(rect(content.x, y, content.w, 40), current.sets, STICKY_FONT_BODY, STICKY_ALIGN_CENTER);
+  y += 48;
+  const int noteBottom = content.y + content.h - kBar - kGap;
+  if (*current.note)
+    host->paragraph(rect(content.x, y, content.w, noteBottom - y), current.note, STICKY_FONT_BODY, STICKY_ALIGN_LEFT,
+                    8);
+  buildRestBar(content);
+}
+
+void build() {
+  const StickyRect content = host->content();
+  if (section < 0)
+    buildHome(content);
+  else if (item < 0)
+    buildSection(content);
+  else
+    buildItem(content);
+}
+
+void openItem(const int index) {
+  item = index;
+  char name[32];
+  pictureName(name, "big-", sections[section].items[item].id);
+  uint32_t length = 0;
+  bigLoaded = host->load(name, big, kBigBytes, &length) && length == kBigBytes;
+}
+
+void action(const int id, const int value, bool) {
+  switch (id) {
+    case kSection:
+      section = value;
+      item = -1;
+      page = 0;
+      stopRest();
+      loadThumbs();
+      break;
+    case kItem:
+      openItem(value);
+      break;
+    case kPage: {
+      const int perPage = rowsPerPage(host->content());
+      const int pages = perPage > 0 ? (sections[section].count + perPage - 1) / perPage : 0;
+      if (pages <= 1) return;
+      page = (page + value + pages) % pages;
+      break;
+    }
+    case kRestLess:
+    case kRestMore:
+      if (resting) return;
+      rest[section] = static_cast<int16_t>(rest[section] + (id == kRestMore ? kRestStep : -kRestStep));
+      if (rest[section] < kRestStep) rest[section] = kRestStep;
+      if (rest[section] > 600) rest[section] = 600;
+      saveRest();
+      break;
+    case kRest:
+      if (resting || alarmsLeft > 0) {
+        stopRest();
+      } else {
+        resting = true;
+        restEndsAt = host->millis() + static_cast<uint32_t>(rest[section]) * 1000;
+        shownSecond = -1;
+        host->keep_awake(true);
+      }
+      break;
+    default:
+      return;
+  }
+  host->refresh();
+}
+
+void tick(const uint32_t now) {
+  if (alarmsLeft > 0) {
+    if (now - alarmedAt < kAlarmEveryMs) return;
+    alarmedAt = now;
+    host->sound(STICKY_SOUND_ALARM);
+    if (--alarmsLeft == 0) stopRest();
+    return;
+  }
+  if (!resting) return;
+  const int left = secondsLeft();
+  if (left == 0) {
+    resting = false;
+    alarmsLeft = kAlarms;
+    alarmedAt = now - kAlarmEveryMs;
+    host->refresh();
+    return;
+  }
+  // Every second for the last minute and every 10 seconds before it, so the screen does not
+  // refresh every second through a long rest.
+  if (left == shownSecond || (left > 60 && left % 10 != 0)) return;
+  shownSecond = left;
+  host->refresh();
+}
+
+// Back goes from an exercise to its day, and from a day to the home list.
+bool back() {
+  if (section < 0) return false;
+  if (item >= 0)
+    item = -1;
+  else {
+    section = -1;
+    stopRest();
+  }
+  host->refresh();
+  return true;
+}
+
+// The side buttons turn the page of a day, or move between the exercises of a day.
+void nav(const int amount) {
+  if (section < 0) return;
+  if (item >= 0 && sections[section].count > 0) {
+    openItem((item + amount + sections[section].count) % sections[section].count);
+    host->refresh();
+  } else {
+    action(kPage, amount, false);
+  }
+}
+
+const StickyApp kApp = {
+    3, "gym", "Gym", STICKY_APP_VERSION("1.0.0"), start, build, action, nav, tick, back, stop, nullptr, nullptr,
+};
+
+}  // namespace
+
+extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
+
+STICKY_APP_TYPE("app");
