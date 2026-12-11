@@ -52,6 +52,7 @@ typedef struct StickyRect {
 enum StickyFont { STICKY_FONT_SMALL = 0, STICKY_FONT_BODY = 1, STICKY_FONT_TITLE = 2 };
 enum StickyAlign { STICKY_ALIGN_LEFT = 0, STICKY_ALIGN_CENTER = 1, STICKY_ALIGN_RIGHT = 2 };
 enum StickySound { STICKY_SOUND_CLICK = 0, STICKY_SOUND_ALARM = 1 };
+enum StickyTouch { STICKY_TOUCH_DOWN = 0, STICKY_TOUCH_MOVE = 1, STICKY_TOUCH_UP = 2 };
 
 typedef struct StickyHost {
   uint32_t api_version;
@@ -97,6 +98,9 @@ typedef struct StickyHost {
   // A click plays at the Key Sound volume. An alarm plays even when key sounds are off, and
   // neither plays during quiet hours.
   void (*sound)(int sound);
+  // Draws a black and white image the size of rect, such as a drawing the app keeps. Each row is
+  // (rect.w + 7) / 8 bytes, the first pixel is the highest bit, and a set bit is black.
+  void (*bitmap)(StickyRect rect, const uint8_t* bits);
 } StickyHost;
 
 typedef struct StickyApp {
@@ -121,6 +125,10 @@ typedef struct StickyApp {
 
   // Added in version 2. Optional. Receives the text typed after ask_text.
   void (*text_entered)(int action, const char* text);
+
+  // Added in version 3. Optional. Follows a finger on the screen, for drawing: STICKY_TOUCH_DOWN,
+  // STICKY_TOUCH_MOVE each time it moves, then STICKY_TOUCH_UP. Taps still reach buttons and hits.
+  void (*touch)(int phase, int16_t x, int16_t y);
 } StickyApp;
 
 typedef const StickyApp* (*StickyAppEntry)(void);
