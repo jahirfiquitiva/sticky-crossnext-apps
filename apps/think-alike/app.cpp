@@ -142,7 +142,7 @@ void stop() {
 
 // Version 2 for paragraph, which fits a long question on more than two lines.
 const StickyApp kApp = {
-    STICKY_APP_API_VERSION,
+    2,
     "think-alike",
     "Think Alike",
     STICKY_APP_VERSION("1.0.0"),

@@ -257,7 +257,7 @@ void stop() {
 
 // Version 2, because comparing clues compiles to memcmp, which older firmware does not export.
 const StickyApp kApp = {
-    STICKY_APP_API_VERSION,
+    2,
     "nonogram",
     "Nonogram",
     STICKY_APP_VERSION("1.0.0"),

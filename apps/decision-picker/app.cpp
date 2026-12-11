@@ -134,7 +134,7 @@ void textEntered(const int id, const char* text) {
 void nav(int) { action(kPick, 0, false); }
 
 const StickyApp kApp = {
-    STICKY_APP_API_VERSION, "decision-picker", "Decision Picker", STICKY_APP_VERSION("1.0.0"), start, build, action,
+    2, "decision-picker", "Decision Picker", STICKY_APP_VERSION("1.0.0"), start, build, action,
     nav, nullptr, nullptr, nullptr, textEntered,
 };
 
