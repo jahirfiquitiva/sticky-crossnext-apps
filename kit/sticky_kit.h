@@ -211,6 +211,40 @@ inline void cardBack(const StickyHost* host, const StickyRect area) {
   }
 }
 
+/**
+ * Draws digits and colons as seven-segment numbers, centered in an area, for results and times
+ * that read small in the largest font.
+ *
+ * @param host Host to draw with.
+ * @param area Where the digits go. Their height is 3/5 of it.
+ * @param text Digits and ':' only.
+ */
+inline void segments(const StickyHost* host, const StickyRect area, const char* text) {
+  static constexpr uint8_t kSegments[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};
+  const int h = area.h * 3 / 5, w = h / 2, t = h / 9, step = w + 2 * t, colonStep = 3 * t;
+  int total = 0;
+  for (const char* c = text; *c; ++c) total += *c == ':' ? colonStep : step;
+  int x = area.x + (area.w - total + 2 * t) / 2;
+  const int y = area.y + (area.h - h) / 2;
+  for (const char* c = text; *c; ++c) {
+    if (*c == ':') {
+      host->fill(rect(x, y + h / 3 - t / 2, t, t), true);
+      host->fill(rect(x, y + 2 * h / 3 - t / 2, t, t), true);
+      x += colonStep;
+      continue;
+    }
+    const uint8_t on = kSegments[*c - '0'];
+    if (on & 0x01) host->fill(rect(x, y, w, t), true);
+    if (on & 0x02) host->fill(rect(x + w - t, y, t, h / 2), true);
+    if (on & 0x04) host->fill(rect(x + w - t, y + h / 2, t, h - h / 2), true);
+    if (on & 0x08) host->fill(rect(x, y + h - t, w, t), true);
+    if (on & 0x10) host->fill(rect(x, y + h / 2, t, h - h / 2), true);
+    if (on & 0x20) host->fill(rect(x, y, t, h / 2), true);
+    if (on & 0x40) host->fill(rect(x, y + (h - t) / 2, w, t), true);
+    x += step;
+  }
+}
+
 // A small xorshift generator. Seed it from host->millis() in start().
 struct Random {
   uint32_t state = 0x9E3779B9u;
