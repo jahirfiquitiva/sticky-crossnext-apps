@@ -308,4 +308,38 @@ const StickyApp kApp = {
 
 extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
 
+// The lessons divide 64-bit numbers, and libgcc's division helpers bring an .eh_frame section that
+// the firmware's loader refuses, so the app has its own. They divide bit by bit, because dividing
+// 64-bit numbers here would call themselves.
+namespace {
+unsigned long long divide(unsigned long long dividend, const unsigned long long divisor,
+                          unsigned long long* remainder) {
+  unsigned long long quotient = 0, rest = 0;
+  for (int bit = 63; bit >= 0; --bit) {
+    rest = (rest << 1) | ((dividend >> bit) & 1u);
+    if (rest >= divisor) {
+      rest -= divisor;
+      quotient |= 1ull << bit;
+    }
+  }
+  if (remainder) *remainder = rest;
+  return quotient;
+}
+
+unsigned long long magnitude(const long long value) {
+  return value < 0 ? 0ull - static_cast<unsigned long long>(value) : static_cast<unsigned long long>(value);
+}
+}  // namespace
+
+extern "C" long long __divdi3(const long long a, const long long b) {
+  const unsigned long long quotient = divide(magnitude(a), magnitude(b), nullptr);
+  return (a < 0) != (b < 0) ? -static_cast<long long>(quotient) : static_cast<long long>(quotient);
+}
+
+extern "C" long long __moddi3(const long long a, const long long b) {
+  unsigned long long remainder = 0;
+  divide(magnitude(a), magnitude(b), &remainder);
+  return a < 0 ? -static_cast<long long>(remainder) : static_cast<long long>(remainder);
+}
+
 STICKY_APP_TYPE("app");
