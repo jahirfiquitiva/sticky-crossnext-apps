@@ -146,3 +146,4 @@ const StickyApp kApp = {
 extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
 
 STICKY_APP_TYPE("game");
+STICKY_APP_TITLE("Tic-Tac-Toe");

@@ -38,6 +38,13 @@ extern "C" {
 #define STICKY_APP_TYPE(type) \
   extern "C" __attribute__((visibility("default"), used)) const char sticky_app_type[] = STICKY_APP_TYPE_MARKER type
 
+// Optional, once at file scope, to name the app on the shelf: STICKY_APP_TITLE("Tower of Hanoi"),
+// up to 32 characters. Without it, the shelf names the app after its file, so tower-of-hanoi.elf
+// shows as "Tower of hanoi".
+#define STICKY_APP_TITLE_MARKER "@sticky-app-title:"
+#define STICKY_APP_TITLE(title) \
+  extern "C" __attribute__((visibility("default"), used)) const char sticky_app_title[] = STICKY_APP_TITLE_MARKER title
+
 typedef struct StickyRect {
   int16_t x, y, w, h;
 } StickyRect;
