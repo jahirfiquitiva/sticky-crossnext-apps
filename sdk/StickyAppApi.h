@@ -23,7 +23,7 @@
 extern "C" {
 #endif
 
-#define STICKY_APP_API_VERSION 3
+#define STICKY_APP_API_VERSION 4
 
 // Use it for StickyApp.version: STICKY_APP_VERSION("1.0.0"). The version is stored after a marker,
 // so the apps catalog can read it from the file without loading the app.
@@ -47,6 +47,13 @@ extern "C" {
 #define STICKY_APP_TITLE_MARKER "@sticky-app-title:"
 #define STICKY_APP_TITLE(title) \
   extern "C" __attribute__((visibility("default"), used)) const char sticky_app_title[] = STICKY_APP_TITLE_MARKER title
+
+// Optional, once at file scope, to give the app its own shelf icon instead of the folder's: a 32 by
+// 32 picture as 256 hex digits, rows from the top, 4 bytes a row, MSB first, 0 = ink, like the
+// shelf's own icons. Firmware before 2.1.0-sticky.5 ignores it.
+#define STICKY_APP_ICON_MARKER "@sticky-app-icon:"
+#define STICKY_APP_ICON(hex) \
+  extern "C" __attribute__((visibility("default"), used)) const char sticky_app_icon[] = STICKY_APP_ICON_MARKER hex
 
 typedef struct StickyRect {
   int16_t x, y, w, h;
@@ -107,6 +114,12 @@ typedef struct StickyHost {
   void (*bitmap)(StickyRect rect, const uint8_t* bits);
   // Like header, with a StickyIcon at its right that calls StickyApp.action with this action.
   void (*header_icon)(const char* title, int icon, int action);
+
+  // Added in version 4.
+  // Downloads url into the file `name` in the app's folder, joining the saved Wi-Fi or opening
+  // the Wi-Fi picker first. StickyApp.fetched reports the result with this action. A failed
+  // download leaves no file.
+  void (*fetch)(const char* url, const char* name, int action);
 } StickyHost;
 
 typedef struct StickyApp {
@@ -135,6 +148,10 @@ typedef struct StickyApp {
   // Added in version 3. Optional. Follows a finger on the screen, for drawing: STICKY_TOUCH_DOWN,
   // STICKY_TOUCH_MOVE each time it moves, then STICKY_TOUCH_UP. Taps still reach buttons and hits.
   void (*touch)(int phase, int16_t x, int16_t y);
+
+  // Added in version 4. Optional. Receives the result of fetch, false when the Wi-Fi picker was
+  // closed or the download failed.
+  void (*fetched)(int action, bool ok);
 } StickyApp;
 
 typedef const StickyApp* (*StickyAppEntry)(void);
