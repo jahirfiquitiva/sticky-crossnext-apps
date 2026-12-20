@@ -132,3 +132,94 @@ void buildWeather(const StickyRect content, const int bottom) {
   }
 }
 
+const char* statusText(char* line) {
+  if (state == State::Loading) return "Getting the weather...";
+  if (state == State::Failed) return "Could not update. Check the Wi-Fi and try again.";
+  if (state == State::NotFound) {
+    *put(put(put(line, "No city called "), query), " was found.") = 0;
+    return line;
+  }
+  if (!hasWeather) return "";
+  *put(put(line, "Updated at "), weather.time) = 0;
+  return line;
+}
+
+void build() {
+  host->header_icon("WEATHER", STICKY_ICON_SETTINGS, kChooseCity);
+  const StickyRect content = host->content();
+  const int buttonTop = content.y + content.h - kButtonHeight;
+  const int statusTop = buttonTop - kLine - 8;
+  char line[160];
+  if (!place.name[0] && state == State::Idle) {
+    host->paragraph(rect(content.x, content.y + content.h / 3, content.w, 3 * kLine),
+                    "Choose a city to see its weather.", STICKY_FONT_BODY, STICKY_ALIGN_CENTER, 3);
+    host->button(rect(content.x, buttonTop, content.w, kButtonHeight), "CHOOSE CITY", kChooseCity, 0, true);
+    return;
+  }
+  if (hasWeather) buildWeather(content, statusTop);
+  const char* status = statusText(line);
+  // Without a forecast to show, the status takes the middle of the screen.
+  const StickyRect area = hasWeather ? rect(content.x, statusTop, content.w, kLine)
+                                     : rect(content.x, content.y + content.h / 3, content.w, 3 * kLine);
+  host->paragraph(area, status, hasWeather ? STICKY_FONT_SMALL : STICKY_FONT_BODY, STICKY_ALIGN_CENTER, 3);
+  if (state == State::Loading) return;
+  if (state == State::NotFound || !place.name[0])
+    host->button(rect(content.x, buttonTop, content.w, kButtonHeight), "CHOOSE CITY", kChooseCity, 0, true);
+  else
+    host->button(rect(content.x, buttonTop, content.w, kButtonHeight), "REFRESH", kRefresh, 0, false);
+}
+
+void action(const int id, int, bool) {
+  if (state == State::Loading) return;
+  if (id == kChooseCity) host->ask_text("City", place.name, kMaxCityChars, kChooseCity);
+  if (id == kRefresh && place.name[0]) {
+    fetchForecast();
+    host->refresh();
+  }
+}
+
+void textEntered(const int id, const char* text) {
+  if (id != kChooseCity) return;
+  while (*text == ' ') ++text;
+  if (!*text) return;
+  put(query, text);
+  char url[sizeof(kSearchUrl) + sizeof(query) * 3];
+  encode(query, put(url, kSearchUrl));
+  state = State::Loading;
+  host->fetch(url, kPlaceFile, kPlaceFetched);
+  host->refresh();
+}
+
+void fetched(const int id, const bool ok) {
+  if (!ok) {
+    state = State::Failed;
+  } else if (id == kPlaceFetched) {
+    forecast::Place found;
+    if (!loadAnswer(kPlaceFile) || !forecast::parsePlace(answer, found)) {
+      state = State::NotFound;
+    } else {
+      place = found;
+      hasWeather = false;
+      host->save("place", &place, sizeof(place));
+      fetchForecast();
+    }
+  } else if (id == kForecastFetched) {
+    hasWeather = loadAnswer(kForecastFile) && forecast::parse(answer, weather);
+    state = hasWeather ? State::Idle : State::Failed;
+  }
+  host->refresh();
+}
+
+const StickyApp kApp = {
+    4,       "weather", "Weather", STICKY_APP_VERSION("1.0.0"),
+    start,   build,     action,    nullptr,
+    nullptr, nullptr,   nullptr,   textEntered,
+    nullptr, fetched,
+};
+
+}  // namespace
+
+extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
+
+STICKY_APP_TITLE("Weather");
+STICKY_APP_TYPE("app");

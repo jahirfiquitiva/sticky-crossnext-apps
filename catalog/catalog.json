@@ -169,5 +169,14 @@
     "description": "Write or sketch with your finger on 20 pages, with round, calligraphy, pencil and brush pens in four sizes, ink, two grays and an eraser, and undo. From reterminal_sticky_handwriting_pad by limengdu, MIT license. Needs the latest Sticky CrossNext firmware.",
     "repository": "https://github.com/limengdu/reterminal_sticky_handwriting_pad",
     "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/handwriting-pad.elf"
+  },
+  {
+    "id": "weather",
+    "title": "Weather",
+    "version": "1.0.0",
+    "author": "Jahir Fiquitiva",
+    "description": "The current weather and a five-day forecast for the city you choose, from Open-Meteo. Inspired by sticky-weather by estebangel-crypto and loitq07's version of it. Icons from Lucide, ISC license. Needs Sticky CrossNext with app interface version 4 and Wi-Fi.",
+    "repository": "https://github.com/jahirfiquitiva/sticky-crossnext-apps",
+    "url": "https://raw.githubusercontent.com/jahirfiquitiva/sticky-crossnext-apps/downloads/weather.elf"
   }
 ]
