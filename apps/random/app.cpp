@@ -263,3 +263,11 @@ const StickyApp kApp = {
 extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
 
 STICKY_APP_TYPE("app");
+
+// The icon sticky-toybox draws for its Random tool in tool_icons.h, at 28 pixels in the 32
+// pixel icon, so it keeps a margin.
+STICKY_APP_ICON(
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDFFFFFFFCFFFFFFFC7F"
+    "FFFFFE3FFC0FF81FFC07F01FFFE3E21FFFF1C43FFFF8C47FFFF88DFFFFFC1FFF"
+    "FFFE3FFFFFFC1FFFFFF88DFFFFF8C4FFFFF1C43FFC03E01FFC07F01FFFFFFF1F"
+    "FFFFFE3FFFFFFC7FFFFFFCFFFFFFFDFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");

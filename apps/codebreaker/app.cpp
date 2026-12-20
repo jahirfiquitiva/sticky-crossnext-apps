@@ -160,3 +160,11 @@ const StickyApp kApp = {
 extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
 
 STICKY_APP_TYPE("game");
+
+// The icon sticky-toybox draws for its Codebreaker tool in tool_icons.h, at 28 pixels in the 32
+// pixel icon, so it keeps a margin.
+STICKY_APP_ICON(
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00F"
+    "FFFFF00FFF7F700FFC1C100FF808000FF808800FF808000FFC1C100FFF7F700F"
+    "FFFFFFFFFFFFFFFFF0000007F0000007FFFFFFFFFFFFFFFFFFEF7BFFFF8000FF"
+    "FF8000FFFF8000FFFFEF7BFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");

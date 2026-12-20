@@ -159,3 +159,11 @@ const StickyApp kApp = {
 extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
 
 STICKY_APP_TYPE("game");
+
+// The icon sticky-toybox draws for its Blackjack tool in tool_icons.h, at 28 pixels in the 32
+// pixel icon, so it keeps a margin.
+STICKY_APP_ICON(
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF007FFFFC001FFE00FF8F"
+    "F801FFCFF1F9FFCFF3F9F7CFF3F9E3CFF3F9C1CFF3F9C0CFF3F98C4FF3F91E4F"
+    "F3F98C4FF3F988CFF3F9C1CFF3F9E3CFF3F9F7CFF3F9FFCFF3F8FF8FF3FC001F"
+    "F1FF007FF8007FFFFE01FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");

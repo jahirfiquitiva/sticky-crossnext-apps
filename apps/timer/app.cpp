@@ -287,3 +287,11 @@ const StickyApp kApp = {
 extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
 
 STICKY_APP_TYPE("app");
+
+// The icon sticky-toybox draws for its Timer tool in tool_icons.h, at 28 pixels in the 32
+// pixel icon, so it keeps a margin.
+STICKY_APP_ICON(
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF80FFFFFF80FFFFFFF7FFFFFE003FF"
+    "FFC001FFFF07F07FFF1FFC7FFE3FFE3FFC3E7E1FFC7E7F1FF87E7F0FF8FE7F8F"
+    "F8FE7F8FF8FE1F8FF8FF8F8FF8FFEF8FF87FFF0FFC7FFF1FFC3FFE1FFE3FFE3F"
+    "FF1FFC7FFF07F07FFFC001FFFFE003FFFFFF7FFFFFFFFFFFFFFFFFFFFFFFFFFF");
