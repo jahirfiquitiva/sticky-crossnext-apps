@@ -8,6 +8,8 @@ Except for Weather, which was written here, I did not make these apps and I don'
 
 Where possible, an app includes its creator's code unchanged from their repository, and only the screen code that connects it to the firmware is written here. If you made one of these apps and would like it changed or removed, please open an issue.
 
+Each app's shelf icon comes from its original repository where it has one, as the PocketPlay games and the sticky-toybox tools do. The other apps use [Lucide](https://lucide.dev) icons (ISC license), turned into the shelf's 32 by 32 format with `scripts/app-icon.py`.
+
 | App | Creator | Original repository | License |
 | --- | --- | --- | --- |
 | Bingo Caller | [Srijith](https://github.com/jsrijith) | [PocketPlay](https://github.com/jsrijith/pocketplay) | MIT |

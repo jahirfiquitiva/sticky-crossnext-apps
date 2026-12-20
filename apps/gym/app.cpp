@@ -456,3 +456,11 @@ const StickyApp kApp = {
 extern "C" __attribute__((visibility("default"))) const StickyApp* sticky_app(void) { return &kApp; }
 
 STICKY_APP_TYPE("app");
+
+// A dumbbell drawn on Lucide's 24 unit grid, from icon.svg through scripts/app-icon.py, because
+// Lucide's own dumbbell is too detailed at 32 pixels.
+STICKY_APP_ICON(
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE1FF87F"
+    "FE0FF07FFE0FF07FFE0FF07FE60FF067E60FF067E60FF067E00FF007E0000007"
+    "E0000007E00FF007E60FF067E60FF067E60FF067FE0FF07FFE0FF07FFE0FF07F"
+    "FE1FF87FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");
