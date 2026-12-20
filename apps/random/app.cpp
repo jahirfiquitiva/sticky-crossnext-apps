@@ -254,7 +254,7 @@ void textEntered(const int id, const char* text) {
 void nav(int) { action(cardMode ? kDrawCard : kDrawNumber, 0, false); }
 
 const StickyApp kApp = {
-    2,       "random", "Random",    STICKY_APP_VERSION("1.0.0"), start, build, action, nav, nullptr,
+    2,       "random", "Random",    STICKY_APP_VERSION("1.0.1"), start, build, action, nav, nullptr,
     nullptr, nullptr,  textEntered,
 };
 

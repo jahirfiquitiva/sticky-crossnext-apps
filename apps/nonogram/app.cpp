@@ -260,7 +260,7 @@ const StickyApp kApp = {
     2,
     "nonogram",
     "Nonogram",
-    STICKY_APP_VERSION("1.0.1"),
+    STICKY_APP_VERSION("1.0.2"),
     start,
     build,
     action,

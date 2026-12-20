@@ -279,7 +279,7 @@ bool back() {
 void nav(int) { action(finished ? kDismiss : kStartPause, 0, false); }
 
 const StickyApp kApp = {
-    3, "timer", "Timer", STICKY_APP_VERSION("1.0.0"), start, build, action, nav, tick, back, nullptr, textEntered,
+    3, "timer", "Timer", STICKY_APP_VERSION("1.0.1"), start, build, action, nav, tick, back, nullptr, textEntered,
 };
 
 }  // namespace

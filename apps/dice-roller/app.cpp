@@ -119,7 +119,7 @@ void action(const int id, int, bool) {
 void nav(int) { action(kRoll, 0, false); }
 
 const StickyApp kApp = {
-    1, "dice-roller", "Dice Roller", STICKY_APP_VERSION("1.1.0"), start, build, action, nav, nullptr, nullptr, nullptr,
+    1, "dice-roller", "Dice Roller", STICKY_APP_VERSION("1.1.1"), start, build, action, nav, nullptr, nullptr, nullptr,
 };
 
 }  // namespace
